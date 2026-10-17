@@ -6,17 +6,47 @@ import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
 import { Label } from '@project/components/ui/label';
 import { Textarea } from '@project/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@project/components/ui/dialog';
+import { tabLabel } from '../lib/labels';
 
 const AUTO = ['date added', 'uploaded by'];
 
-export default function AddReportDialog({ tab, headers, onAdded }: { tab: string; headers: string[]; onAdded: () => void }) {
+type Props = {
+  tab: string;
+  headers: string[];
+  options: Record<string, string[]>;
+  suggestions: Record<string, string[]>;
+  onAdded: () => void;
+};
+
+function Field({ h, value, onChange, options, suggestions }: { h: string; value: string; onChange: (v: string) => void; options?: string[]; suggestions?: string[] }) {
+  if (options?.length)
+    return (
+      <Select value={value || undefined} onValueChange={onChange}>
+        <SelectTrigger><SelectValue placeholder={`Select ${h.toLowerCase()}`} /></SelectTrigger>
+        <SelectContent>
+          {options.filter(Boolean).map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}
+        </SelectContent>
+      </Select>
+    );
+  if (/info|notes/i.test(h)) return <Textarea value={value} onChange={(e) => onChange(e.target.value)} />;
+  const listId = suggestions?.length ? `dl-${h.replace(/\W+/g, '-')}` : undefined;
+  return (
+    <>
+      <Input value={value} list={listId} onChange={(e) => onChange(e.target.value)} />
+      {listId && <datalist id={listId}>{suggestions!.map((s) => <option key={s} value={s} />)}</datalist>}
+    </>
+  );
+}
+
+export default function AddReportDialog({ tab, headers, options, suggestions, onAdded }: Props) {
   const [open, setOpen] = useState(false);
   const [values, setValues] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const fields = headers.filter((h) => h && !AUTO.includes(h.toLowerCase()));
-  const first = fields[0];
-  const valid = !!values[first]?.trim();
+  const required = fields.find((h) => h.toLowerCase() === 'game name') ?? fields[0];
+  const valid = !!values[required]?.trim();
 
   const submit = async () => {
     setSaving(true);
@@ -38,22 +68,20 @@ export default function AddReportDialog({ tab, headers, onAdded }: { tab: string
       <DialogTrigger asChild>
         <Button><Plus className="mr-1 h-4 w-4" />Add report</Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
-        <DialogHeader><DialogTitle>New report · {tab}</DialogTitle></DialogHeader>
-        <div className="grid gap-4 py-2">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+        <DialogHeader><DialogTitle>New report · {tabLabel(tab)}</DialogTitle></DialogHeader>
+        <div className="grid gap-4 py-2 sm:grid-cols-2">
           {fields.map((h) => (
-            <div key={h} className="grid gap-1.5">
-              <Label>{h}{h === first && <span className="text-primary"> *</span>}</Label>
-              {/info|notes/i.test(h) ? (
-                <Textarea value={values[h] ?? ''} onChange={(e) => setValues({ ...values, [h]: e.target.value })} />
-              ) : (
-                <Input value={values[h] ?? ''} onChange={(e) => setValues({ ...values, [h]: e.target.value })} />
-              )}
+            <div key={h} className={/info|notes/i.test(h) ? 'grid gap-1.5 sm:col-span-2' : 'grid gap-1.5'}>
+              <Label>{h}{h === required && <span className="text-primary"> *</span>}</Label>
+              <Field h={h} value={values[h] ?? ''} onChange={(v) => setValues((p) => ({ ...p, [h]: v }))}
+                options={options[h]} suggestions={suggestions[h]} />
             </div>
           ))}
-          {first && !valid && <p className="text-xs text-muted-foreground">{first} is required.</p>}
-          <p className="text-xs text-muted-foreground">Date added and your name are filled in automatically.</p>
         </div>
+        <p className="text-xs text-muted-foreground">
+          {required && !valid && `${required} is required. `}Date added and your name are filled in automatically.
+        </p>
         <DialogFooter>
           <Button onClick={submit} disabled={!valid || saving}>
             {saving && <Loader2 className="mr-1 h-4 w-4 animate-spin" />}Submit
