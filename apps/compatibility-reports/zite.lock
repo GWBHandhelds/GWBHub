@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "integrations": {
+    "googlesheets": {
+      "idMappings": {
+        "spreadsheet": "1uEA7WrOCQ7usDQNjf9rhvCx87IWeD6KE9kKVHQ9KGHw",
+        "tables": {
+          "PortsOnAndroid": "987654321",
+          "Home": "1340968282"
+        },
+        "fields": {
+          "PortsOnAndroid": {
+            "gameName": "6cc949ac-ee0a-401f-a105-9c4237e2adc5",
+            "portName": "aa0d0f02-790b-4a3f-a132-e5aeb415f5ea",
+            "status": "007528bd-5dae-4c3e-a599-a31c054a715f",
+            "device": "df0356c5-6fed-4093-b23d-a16cb87d1b30",
+            "targetFps": "1b9b042a-8b8d-4deb-84af-6a5a4001d8f7",
+            "controllerSupport": "e3979936-92f9-48d7-a157-aa74216f712f",
+            "sourceLink": "b1b481a1-7585-4291-90e7-fd509bf45cdf",
+            "additionalInfo": "c751380d-a4df-4ddb-b0c9-b2d6a81468e8",
+            "dateAdded": "f8ec1006-020e-471e-9c06-0ea9a3870d94",
+            "uploadedBy": "85f97831-eb2d-48d2-b6e1-51129ba8e860"
+          },
+          "Home": {
+            "gameName": "815ae61c-753b-43bd-bc59-c617fca438b3",
+            "source": "c4cb8b35-b710-4538-a47d-7e24351f6e7c",
+            "dateAdded": "5e643b09-bbb2-4a4c-8df3-a17e80a5f100",
+            "rowNumber": "c629960c-f504-4903-a578-a9121b7e1cd5",
+            "status": "33826477-b6fa-4e84-a0bb-feadbba8bf7d"
+          }
+        }
+      }
+    }
+  }
+}

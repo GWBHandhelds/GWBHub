@@ -1,0 +1,45 @@
+import { useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useAuth, loginWithRedirect } from 'zitejs/auth';
+import { Toaster } from '@project/components/ui/sonner';
+import { Loader2 } from 'lucide-react';
+import { listTabs } from 'zitejs/api';
+import Layout from './components/Layout';
+import TabPage from './components/TabPage';
+
+export const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+function Splash() {
+  return (
+    <div className="flex min-h-screen items-center justify-center">
+      <Loader2 className="h-6 w-6 animate-spin text-primary" />
+    </div>
+  );
+}
+
+export default function App() {
+  const { user, isLoading } = useAuth();
+  const [tabs, setTabs] = useState<string[] | null>(null);
+
+  useEffect(() => { document.documentElement.classList.add('dark'); }, []);
+  useEffect(() => {
+    if (!isLoading && !user) loginWithRedirect();
+    if (user) listTabs({}).then((r) => setTabs(r.tabs)).catch(() => setTabs([]));
+  }, [isLoading, user]);
+
+  if (isLoading || !user || !tabs) return <Splash />;
+
+  return (
+    <BrowserRouter>
+      <Toaster />
+      <Routes>
+        <Route element={<Layout tabs={tabs} />}>
+          {tabs.map((t) => (
+            <Route key={t} path={`/${slug(t)}`} element={<TabPage key={t} tab={t} readOnly={t === 'Home'} />} />
+          ))}
+          <Route path="*" element={<Navigate to={`/${slug(tabs.includes('Home') ? 'Home' : tabs[0] ?? '')}`} replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}

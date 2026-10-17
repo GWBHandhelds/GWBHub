@@ -1,0 +1,44 @@
+import { NavLink, Outlet } from 'react-router-dom';
+import { Gamepad2, LogOut } from 'lucide-react';
+import { useAuth, logout } from 'zitejs/auth';
+import { Button } from '@project/components/ui/button';
+import { cn } from '@project/components/lib/utils';
+import { slug } from '../App';
+
+export default function Layout({ tabs }: { tabs: string[] }) {
+  const { user } = useAuth();
+  return (
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-20 border-b bg-background/85 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
+          <div className="flex items-center gap-2 font-bold">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
+              <Gamepad2 className="h-4 w-4" />
+            </span>
+            <span className="hidden sm:inline">GWB Hub</span>
+          </div>
+          <nav className="flex flex-1 gap-1 overflow-x-auto">
+            {tabs.map((t) => (
+              <NavLink
+                key={t}
+                to={`/${slug(t)}`}
+                className={({ isActive }) =>
+                  cn('whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                    isActive ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:text-foreground')}
+              >
+                {t}
+              </NavLink>
+            ))}
+          </nav>
+          <span className="hidden text-sm text-muted-foreground md:inline">{user?.email}</span>
+          <Button variant="ghost" size="icon" onClick={() => logout()} aria-label="Sign out">
+            <LogOut className="h-4 w-4" />
+          </Button>
+        </div>
+      </header>
+      <main className="mx-auto max-w-7xl px-4 py-8">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
