@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { createEndpoint } from 'zitejs/backend';
-import { sheetsFetch, range } from '../lib/sheets';
+import { sheetsFetch, range, HOME_TAB } from '../lib/sheets';
 
 const FILTER_RE = /Filter$/;
 
@@ -51,6 +51,25 @@ export default createEndpoint({
       options[h] = [...new Set<string>((res?.values ?? []).flat().map((v: any) => String(v).trim()).filter(Boolean))];
     }));
     Object.keys(options).forEach((h) => filterColumns.add(h));
+
+    // Home: swap "Row Number" for who uploaded the report in its source tab
+    const rnIdx = headers.findIndex((h) => h.toLowerCase() === 'row number');
+    const srcIdx = headers.findIndex((h) => h.toLowerCase() === 'source');
+    if (input.tab === HOME_TAB && rnIdx >= 0 && srcIdx >= 0) {
+      const sources = [...new Set(rows.map((r) => r.values[srcIdx]).filter(Boolean))];
+      const byTab: Record<string, string[][]> = {};
+      await Promise.all(sources.map(async (s) => {
+        const res = await sheetsFetch(`/values/${range(s, 'A1:Z')}`).catch(() => null);
+        byTab[s] = res?.values ?? [];
+      }));
+      rows.forEach((r) => {
+        const sheet = byTab[r.values[srcIdx]] ?? [];
+        const col = (sheet[0] ?? []).findIndex((h) => String(h).trim().toLowerCase() === 'uploaded by');
+        const n = parseInt(r.values[rnIdx], 10);
+        r.values[rnIdx] = col >= 0 && n > 0 ? String(sheet[n - 1]?.[col] ?? '').trim() : '';
+      });
+      headers[rnIdx] = 'Uploaded By';
+    }
 
     const suggestions: Record<string, string[]> = {};
     headers.forEach((h, c) => {
