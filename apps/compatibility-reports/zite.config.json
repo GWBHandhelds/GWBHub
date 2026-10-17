@@ -2,6 +2,14 @@
   "id": "3zpxkbjn4h",
   "accessMode": "external",
   "integrationSettings": {
-    "googlesheets": { "spreadsheet": "1uEA7WrOCQ7usDQNjf9rhvCx87IWeD6KE9kKVHQ9KGHw" }
+    "googlesheets": {
+      "spreadsheet": "1uEA7WrOCQ7usDQNjf9rhvCx87IWeD6KE9kKVHQ9KGHw"
+    }
+  },
+  "seoSettings": {
+    "title": "GWBHub",
+    "description": "A simple game hub for monitoring compatibility and performance of emulation on android as well as games ported to android.",
+    "thumbnailUrl": "",
+    "faviconUrl": ""
   }
 }
