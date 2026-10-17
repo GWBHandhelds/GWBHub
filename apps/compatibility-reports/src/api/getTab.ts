@@ -56,17 +56,26 @@ export default createEndpoint({
     const rnIdx = headers.findIndex((h) => h.toLowerCase() === 'row number');
     const srcIdx = headers.findIndex((h) => h.toLowerCase() === 'source');
     if (input.tab === HOME_TAB && rnIdx >= 0 && srcIdx >= 0) {
-      const sources = [...new Set(rows.map((r) => r.values[srcIdx]).filter(Boolean))];
+      // Home rows labelled "PC Games On Android" actually live in "Awesome Table Data"
+      const ALIAS: Record<string, string> = { 'PC Games On Android': 'Awesome Table Data' };
+      const src = (s: string) => ALIAS[s] ?? s;
+      const sources = [...new Set(rows.map((r) => src(r.values[srcIdx])).filter(Boolean))];
       const byTab: Record<string, string[][]> = {};
       await Promise.all(sources.map(async (s) => {
         const res = await sheetsFetch(`/values/${range(s, 'A1:Z')}`).catch(() => null);
         byTab[s] = res?.values ?? [];
       }));
       rows.forEach((r) => {
-        const sheet = byTab[r.values[srcIdx]] ?? [];
-        const col = (sheet[0] ?? []).findIndex((h) => String(h).trim().toLowerCase() === 'uploaded by');
-        const n = parseInt(r.values[rnIdx], 10);
-        r.values[rnIdx] = col >= 0 && n > 0 ? String(sheet[n - 1]?.[col] ?? '').trim() : '';
+        const sheet = byTab[src(r.values[srcIdx])] ?? [];
+        const head = (sheet[0] ?? []).map((h) => String(h).trim().toLowerCase());
+        const col = head.indexOf('uploaded by');
+        const gameCol = head.indexOf('game name');
+        const gameIdx = headers.findIndex((h) => h.toLowerCase() === 'game name');
+        const name = gameIdx >= 0 ? r.values[gameIdx].toLowerCase() : '';
+        // Match by game name (row numbers on Home can drift), falling back to the row number
+        let match = gameCol >= 0 && name ? sheet.find((row, i) => i > 0 && String(row[gameCol] ?? '').trim().toLowerCase() === name) : undefined;
+        if (!match) { const n = parseInt(r.values[rnIdx], 10); match = n > 0 ? sheet[n - 1] : undefined; }
+        r.values[rnIdx] = col >= 0 && match ? String(match[col] ?? '').trim() : '';
       });
       headers[rnIdx] = 'Uploaded By';
     }

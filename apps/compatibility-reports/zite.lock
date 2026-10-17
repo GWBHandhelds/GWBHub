@@ -5,10 +5,14 @@
       "idMappings": {
         "spreadsheet": "1uEA7WrOCQ7usDQNjf9rhvCx87IWeD6KE9kKVHQ9KGHw",
         "tables": {
+          "AwesomeTableData": "123456789",
           "PortsOnAndroid": "987654321",
           "Home": "1340968282"
         },
         "fields": {
+          "AwesomeTableData": {
+            "uploadedBy": "23167951-943c-4d44-a342-1dde68634fd7"
+          },
           "PortsOnAndroid": {
             "gameName": "6cc949ac-ee0a-401f-a105-9c4237e2adc5",
             "portName": "aa0d0f02-790b-4a3f-a132-e5aeb415f5ea",
