@@ -17,8 +17,8 @@ export default createEndpoint({
   }),
   execute: async ({ input }) => {
     const [data, meta] = await Promise.all([
-      sheetsFetch(`/values/${range(input.tab, 'A1:Z')}`),
-      sheetsFetch(`?ranges=${range(input.tab, 'A2:Z300')}&fields=sheets.data.rowData.values.dataValidation`),
+      sheetsFetch(`/values/${range(input.tab, 'A1:AZ')}`),
+      sheetsFetch(`?ranges=${range(input.tab, 'A2:AZ300')}&fields=sheets.data.rowData.values.dataValidation`),
     ]);
     const values: string[][] = data.values ?? [];
     const headers = (values[0] ?? []).map((h) => String(h).trim());
@@ -62,7 +62,7 @@ export default createEndpoint({
       const sources = [...new Set(rows.map((r) => src(r.values[srcIdx])).filter(Boolean))];
       const byTab: Record<string, string[][]> = {};
       await Promise.all(sources.map(async (s) => {
-        const res = await sheetsFetch(`/values/${range(s, 'A1:Z')}`).catch(() => null);
+        const res = await sheetsFetch(`/values/${range(s, 'A1:AZ')}`).catch(() => null);
         byTab[s] = res?.values ?? [];
       }));
       rows.forEach((r) => {

@@ -10,7 +10,7 @@ export default createEndpoint({
   outputSchema: z.object({ success: z.boolean() }),
   execute: async ({ input, context }) => {
     if (input.tab === HOME_TAB) throw new ZiteError('Reports can’t be added to Home.');
-    const head = await sheetsFetch(`/values/${range(input.tab, 'A1:Z1')}`);
+    const head = await sheetsFetch(`/values/${range(input.tab, 'A1:AZ1')}`);
     const headers: string[] = (head.values?.[0] ?? []).map((h: string) => String(h).trim());
     if (!headers.length) throw new ZiteError('This sheet has no header row.');
     const today = new Date().toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles' });

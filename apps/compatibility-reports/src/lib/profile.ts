@@ -23,7 +23,7 @@ export async function reportTabs() {
 }
 
 export async function readTab(tab: string) {
-  const res = await sheetsFetch(`/values/${range(tab, 'A1:Z')}`);
+  const res = await sheetsFetch(`/values/${range(tab, 'A1:AZ')}`);
   const values: string[][] = res.values ?? [];
   const headers = (values[0] ?? []).map((h) => String(h).trim());
   return { headers, values };
