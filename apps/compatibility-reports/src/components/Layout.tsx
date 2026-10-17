@@ -4,6 +4,7 @@ import { useAuth, logout } from 'zitejs/auth';
 import { Button } from '@project/components/ui/button';
 import { cn } from '@project/components/lib/utils';
 import { slug } from '../App';
+import { tabLabel } from '../lib/labels';
 
 export default function Layout({ tabs }: { tabs: string[] }) {
   const { user } = useAuth();
@@ -26,7 +27,7 @@ export default function Layout({ tabs }: { tabs: string[] }) {
                   cn('whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
                     isActive ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:text-foreground')}
               >
-                {t}
+                {tabLabel(t)}
               </NavLink>
             ))}
           </nav>

@@ -4,6 +4,7 @@ import { Input } from '@project/components/ui/input';
 import { Skeleton } from '@project/components/ui/skeleton';
 import { Search } from 'lucide-react';
 import ReportTable from './ReportTable';
+import { tabLabel } from '../lib/labels';
 import AddReportDialog from './AddReportDialog';
 
 export default function TabPage({ tab, readOnly }: { tab: string; readOnly: boolean }) {
@@ -24,7 +25,7 @@ export default function TabPage({ tab, readOnly }: { tab: string; readOnly: bool
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{tab}</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{tabLabel(tab)}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {readOnly ? 'Recently added games across all sheets.' : 'Community compatibility reports.'}
             {data && <span className="ml-2 font-mono text-primary">{data.rows.length} entries</span>}
