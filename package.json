@@ -1,0 +1,15 @@
+{
+  "name": "compatibility-reports",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "automations/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "zitejs check"
+  },
+  "dependencies": {
+    "zitejs": "0.9.136"
+  }
+}
