@@ -65,12 +65,12 @@ export default function TabPage({
           {!readOnly && data && <AddReportDialog tab={tab} headers={data.headers} options={data.options} suggestions={data.suggestions} onAdded={load} />}
         </div>
       </div>
-      {filterDefs.length > 0 && <div className="flex flex-wrap items-center gap-2">
+      {!readOnly && filterDefs.length > 0 && <div className="flex flex-wrap items-center gap-2">
           {filterDefs.map(f => <Select key={f.h} value={filters[f.h] || ALL} onValueChange={v => setFilters(p => ({
         ...p,
         [f.h]: v === ALL ? '' : v
       }))}>
-              <SelectTrigger className='h-9 w-auto min-w-[160px] max-w-[260px] shadow-sm opacity-[0]'><SelectValue /></SelectTrigger>
+              <SelectTrigger className='h-9 w-auto min-w-[160px] max-w-[260px] shadow-sm'><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value={ALL}>All {f.h}</SelectItem>
                 {f.opts.map(o => <SelectItem key={o} value={o}>{o}</SelectItem>)}
