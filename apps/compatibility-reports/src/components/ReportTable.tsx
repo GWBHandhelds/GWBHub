@@ -3,6 +3,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Button } from '@project/components/ui/button';
 import { ArrowUpDown, ExternalLink } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
+import { Badge } from '@project/components/ui/badge';
 
 type Row = { rowNumber: number; values: string[] };
 const PAGE = 20;
@@ -10,9 +11,9 @@ const PAGE = 20;
 const statusColor = (v: string) => {
   const s = v.toLowerCase();
   if (['perfect', 'full', 'latest'].includes(s)) return 'bg-primary/15 text-primary';
-  if (['good', 'playable', 'partial'].includes(s)) return 'bg-yellow-500/15 text-yellow-400';
-  if (['broken', 'none', 'unplayable'].includes(s)) return 'bg-destructive/20 text-red-400';
-  return '';
+  if (['good', 'playable', 'partial'].includes(s)) return 'bg-[hsl(var(--warning)/0.15)] text-[hsl(var(--warning))]';
+  if (['broken', 'none', 'unplayable'].includes(s)) return 'bg-destructive/20 text-[hsl(var(--danger-text))]';
+  return 'bg-secondary text-secondary-foreground';
 };
 
 function Cell({ header, value }: { header: string; value: string }) {
@@ -23,7 +24,7 @@ function Cell({ header, value }: { header: string; value: string }) {
       </a>
     );
   const c = /status|controller/i.test(header) ? statusColor(value) : '';
-  return c ? <span className={cn('rounded-full px-2 py-0.5 text-xs font-semibold', c)}>{value}</span> : <>{value}</>;
+  return c && value ? <Badge className={cn('whitespace-nowrap rounded-full border-transparent shadow-none', c)}>{value}</Badge> : <>{value}</>;
 }
 
 export default function ReportTable({ headers, rows }: { headers: string[]; rows: Row[] }) {
@@ -45,7 +46,7 @@ export default function ReportTable({ headers, rows }: { headers: string[]; rows
           <TableHeader>
             <TableRow>
               {headers.map((h, i) => (
-                <TableHead key={h + i} className="whitespace-nowrap">
+                <TableHead key={h + i} className="h-11 whitespace-nowrap bg-muted/40 text-xs uppercase tracking-wide">
                   <button className="inline-flex items-center gap-1 font-semibold hover:text-foreground"
                     onClick={() => setSort((s) => ({ col: i, dir: s?.col === i && s.dir === 1 ? -1 : 1 }))}>
                     {h} <ArrowUpDown className="h-3 w-3" />
@@ -69,11 +70,11 @@ export default function ReportTable({ headers, rows }: { headers: string[]; rows
           </TableBody>
         </Table>
       </div>
-      <div className="flex items-center justify-end gap-2 text-sm text-muted-foreground">
+      {pages > 1 && <div className="flex items-center justify-end gap-2 text-sm text-muted-foreground">
         <span className="font-mono">{cur + 1} / {pages}</span>
         <Button variant="outline" size="sm" disabled={cur === 0} onClick={() => setPage(cur - 1)}>Prev</Button>
         <Button variant="outline" size="sm" disabled={cur >= pages - 1} onClick={() => setPage(cur + 1)}>Next</Button>
-      </div>
+      </div>}
     </div>
   );
 }

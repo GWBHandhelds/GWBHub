@@ -22,7 +22,7 @@ export default function TabPage({ tab, readOnly }: { tab: string; readOnly: bool
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">{tab}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -41,7 +41,14 @@ export default function TabPage({ tab, readOnly }: { tab: string; readOnly: bool
       {error ? (
         <p className="text-destructive">{error}</p>
       ) : !data ? (
-        <div className="space-y-2">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-12" />)}</div>
+        <div className="overflow-hidden rounded-xl border bg-card">
+          <div className="h-11 border-b bg-muted/40" />
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div key={i} className="flex gap-6 border-b px-4 py-3.5 last:border-0">
+              {[30, 20, 15, 12, 10].map((w, j) => <Skeleton key={j} className="h-4 bg-muted" style={{ width: `${w}%` }} />)}
+            </div>
+          ))}
+        </div>
       ) : (
         <ReportTable headers={data.headers} rows={rows} />
       )}

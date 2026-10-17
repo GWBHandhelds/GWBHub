@@ -5,6 +5,8 @@ declare namespace NodeJS {
   interface ProcessEnv {
     /** Public URL of the current app. */
     ZITE_APP_URL: string;
+    /** googlesheets access token (googlesheets) */
+    ZITE_GOOGLESHEETS_ACCESS_TOKEN: string;
     /** googleDocs access token (googleDocs) */
     ZITE_GOOGLEDOCS_ACCESS_TOKEN: string;
     [key: string]: string | undefined;

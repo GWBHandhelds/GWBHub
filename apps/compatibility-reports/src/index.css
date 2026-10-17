@@ -78,6 +78,8 @@
     --secondary-foreground: 220 20% 94%;
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
+    --warning: 42 95% 58%;
+    --danger-text: 0 85% 68%;
     --ring: 142 76% 52%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
