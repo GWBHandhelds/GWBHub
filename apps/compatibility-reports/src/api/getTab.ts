@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { createEndpoint } from 'zitejs/backend';
 import { sheetsFetch, range } from '../lib/sheets';
 
-const FILTER_RE = /^(String|Category|Date|Number|Csv)Filter$|Filter$/;
+const FILTER_RE = /Filter$/;
 
 export default createEndpoint({
   description: 'Reads the headers, rows and dropdown options of one spreadsheet tab',
@@ -23,7 +23,7 @@ export default createEndpoint({
     const values: string[][] = data.values ?? [];
     const headers = (values[0] ?? []).map((h) => String(h).trim());
 
-    // Awesome Table-style config row (e.g. "StringFilter", "CategoryFilter") right under the headers
+    // Awesome Table-style config row (e.g. "StringFilter", "CategoryFilter") under the headers
     const second = values[1] ?? [];
     const hasFilterRow = second.some((v) => FILTER_RE.test(String(v).trim()));
     const filterColumns = new Set<string>();
@@ -34,7 +34,6 @@ export default createEndpoint({
       .map((r, i) => ({ rowNumber: i + (hasFilterRow ? 3 : 2), values: headers.map((_, c) => String(r[c] ?? '').trim()) }))
       .filter((r) => r.values.some((v) => v));
 
-    // Dropdown lists defined via data validation in the sheet
     const options: Record<string, string[]> = {};
     const rangeLookups: Array<[string, string]> = [];
     for (const row of meta.sheets?.[0]?.data?.[0]?.rowData ?? []) {
@@ -53,7 +52,6 @@ export default createEndpoint({
     }));
     Object.keys(options).forEach((h) => filterColumns.add(h));
 
-    // Existing values as type-ahead suggestions for free-text columns
     const suggestions: Record<string, string[]> = {};
     headers.forEach((h, c) => {
       if (!h || options[h] || /link|info|date added|uploaded by/i.test(h)) return;

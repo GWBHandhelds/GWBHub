@@ -7,8 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Search, X } from 'lucide-react';
 import ReportTable from './ReportTable';
 import ReportDetail from './ReportDetail';
-import { tabLabel } from '../lib/labels';
 import AddReportDialog from './AddReportDialog';
+import { tabLabel, TabIcons } from '../lib/labels';
 
 const ALL = '__all__';
 
@@ -40,13 +40,13 @@ export default function TabPage({ tab, readOnly }: { tab: string; readOnly: bool
       filterDefs.every((f) => !filters[f.h] || r.values[f.c] === filters[f.h]));
   }, [data, q, filters, filterDefs]);
 
-  const active = Object.values(filters).some(Boolean);
-
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{tabLabel(tab)}</h1>
+          <h1 className="flex items-center gap-3 text-3xl font-bold tracking-tight">
+            <TabIcons tab={tab} className="h-7 w-7 text-primary" />{tabLabel(tab)}
+          </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {readOnly ? 'Recently added games across all sheets.' : 'Community compatibility reports.'}
             {data && <span className="ml-2 font-mono text-primary">{rows.length} of {data.rows.length} entries</span>}
@@ -66,16 +66,14 @@ export default function TabPage({ tab, readOnly }: { tab: string; readOnly: bool
         <div className="flex flex-wrap items-center gap-2">
           {filterDefs.map((f) => (
             <Select key={f.h} value={filters[f.h] || ALL} onValueChange={(v) => setFilters((p) => ({ ...p, [f.h]: v === ALL ? '' : v }))}>
-              <SelectTrigger className="h-9 w-auto min-w-[160px] max-w-[260px]">
-                <SelectValue />
-              </SelectTrigger>
+              <SelectTrigger className="h-9 w-auto min-w-[160px] max-w-[260px]"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value={ALL}>All {f.h}</SelectItem>
                 {f.opts.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}
               </SelectContent>
             </Select>
           ))}
-          {active && (
+          {Object.values(filters).some(Boolean) && (
             <Button variant="ghost" size="sm" onClick={() => setFilters({})}><X className="mr-1 h-4 w-4" />Clear</Button>
           )}
         </div>

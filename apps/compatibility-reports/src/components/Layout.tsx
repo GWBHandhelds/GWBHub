@@ -3,8 +3,8 @@ import { Gamepad2, LogOut } from 'lucide-react';
 import { useAuth, logout } from 'zitejs/auth';
 import { Button } from '@project/components/ui/button';
 import { cn } from '@project/components/lib/utils';
-import { slug } from '../App';
-import { tabLabel } from '../lib/labels';
+import { slug } from '../lib/slug';
+import { tabLabel, TabIcons } from '../lib/labels';
 
 export default function Layout({ tabs }: { tabs: string[] }) {
   const { user } = useAuth();
@@ -20,15 +20,16 @@ export default function Layout({ tabs }: { tabs: string[] }) {
           </div>
           <nav className="flex flex-1 gap-1 overflow-x-auto">
             {tabs.map((t) => (
-              <NavLink
-                key={t}
-                to={`/${slug(t)}`}
-                className={({ isActive }) =>
-                  cn('whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
-                    isActive ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:text-foreground')}
-              >
-                {tabLabel(t)}
-              </NavLink>
+                <NavLink
+                  key={t}
+                  to={`/${slug(t)}`}
+                  className={({ isActive }) =>
+                    cn('inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+                      isActive ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:text-foreground')}
+                >
+                  <TabIcons tab={t} className="h-4 w-4" />
+                  {tabLabel(t)}
+                </NavLink>
             ))}
           </nav>
           <span className="hidden text-sm text-muted-foreground md:inline">{user?.email}</span>

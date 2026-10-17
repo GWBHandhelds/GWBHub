@@ -40,6 +40,8 @@
     --accent-foreground: 230 20% 10%;
     --destructive: 0 80% 55%;
     --destructive-foreground: 0 0% 100%;
+    --warning: 38 92% 45%;
+    --danger-text: 0 75% 50%;
     --ring: 145 70% 45%;
     --radius: 0.75rem;
     --sidebar-background: 0 0% 98%;

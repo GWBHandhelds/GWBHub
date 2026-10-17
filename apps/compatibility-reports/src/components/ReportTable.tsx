@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@project/components/ui/table';
 import { Button } from '@project/components/ui/button';
+import { Badge } from '@project/components/ui/badge';
 import { ArrowUpDown, ExternalLink } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
-import { Badge } from '@project/components/ui/badge';
 
 type Row = { rowNumber: number; values: string[] };
 const PAGE = 20;
@@ -19,12 +19,14 @@ const statusColor = (v: string) => {
 function Cell({ header, value }: { header: string; value: string }) {
   if (/^https?:\/\//.test(value))
     return (
-      <a href={value} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 text-primary hover:underline">
+      <a href={value} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}
+        className="inline-flex items-center gap-1 text-primary hover:underline">
         Open <ExternalLink className="h-3 w-3" />
       </a>
     );
-  const c = /status|controller/i.test(header) ? statusColor(value) : '';
-  return c && value ? <Badge className={cn('whitespace-nowrap rounded-full border-transparent shadow-none', c)}>{value}</Badge> : <>{value}</>;
+  if (value && /status|controller/i.test(header))
+    return <Badge className={cn('whitespace-nowrap rounded-full border-transparent shadow-none', statusColor(value))}>{value}</Badge>;
+  return <>{value}</>;
 }
 
 export default function ReportTable({ headers, rows, onRowClick }: { headers: string[]; rows: Row[]; onRowClick?: (r: Row) => void }) {
@@ -70,11 +72,13 @@ export default function ReportTable({ headers, rows, onRowClick }: { headers: st
           </TableBody>
         </Table>
       </div>
-      {pages > 1 && <div className="flex items-center justify-end gap-2 text-sm text-muted-foreground">
-        <span className="font-mono">{cur + 1} / {pages}</span>
-        <Button variant="outline" size="sm" disabled={cur === 0} onClick={() => setPage(cur - 1)}>Prev</Button>
-        <Button variant="outline" size="sm" disabled={cur >= pages - 1} onClick={() => setPage(cur + 1)}>Next</Button>
-      </div>}
+      {pages > 1 && (
+        <div className="flex items-center justify-end gap-2 text-sm text-muted-foreground">
+          <span className="font-mono">{cur + 1} / {pages}</span>
+          <Button variant="outline" size="sm" disabled={cur === 0} onClick={() => setPage(cur - 1)}>Prev</Button>
+          <Button variant="outline" size="sm" disabled={cur >= pages - 1} onClick={() => setPage(cur + 1)}>Next</Button>
+        </div>
+      )}
     </div>
   );
 }
