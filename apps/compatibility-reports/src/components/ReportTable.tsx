@@ -19,7 +19,7 @@ const statusColor = (v: string) => {
 function Cell({ header, value }: { header: string; value: string }) {
   if (/^https?:\/\//.test(value))
     return (
-      <a href={value} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
+      <a href={value} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 text-primary hover:underline">
         Open <ExternalLink className="h-3 w-3" />
       </a>
     );
@@ -27,7 +27,7 @@ function Cell({ header, value }: { header: string; value: string }) {
   return c && value ? <Badge className={cn('whitespace-nowrap rounded-full border-transparent shadow-none', c)}>{value}</Badge> : <>{value}</>;
 }
 
-export default function ReportTable({ headers, rows }: { headers: string[]; rows: Row[] }) {
+export default function ReportTable({ headers, rows, onRowClick }: { headers: string[]; rows: Row[]; onRowClick?: (r: Row) => void }) {
   const [sort, setSort] = useState<{ col: number; dir: 1 | -1 } | null>(null);
   const [page, setPage] = useState(0);
 
@@ -59,7 +59,7 @@ export default function ReportTable({ headers, rows }: { headers: string[]; rows
             {shown.length === 0 ? (
               <TableRow><TableCell colSpan={headers.length} className="py-10 text-center text-muted-foreground">No reports found.</TableCell></TableRow>
             ) : shown.map((r) => (
-              <TableRow key={r.rowNumber}>
+              <TableRow key={r.rowNumber} className="cursor-pointer" onClick={() => onRowClick?.(r)}>
                 {r.values.map((v, i) => (
                   <TableCell key={i} className={cn('max-w-xs truncate', i === 0 && 'font-semibold')}>
                     <Cell header={headers[i]} value={v} />

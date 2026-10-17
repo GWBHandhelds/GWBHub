@@ -6,6 +6,7 @@ import { Skeleton } from '@project/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { Search, X } from 'lucide-react';
 import ReportTable from './ReportTable';
+import ReportDetail from './ReportDetail';
 import { tabLabel } from '../lib/labels';
 import AddReportDialog from './AddReportDialog';
 
@@ -16,6 +17,7 @@ export default function TabPage({ tab, readOnly }: { tab: string; readOnly: bool
   const [error, setError] = useState('');
   const [q, setQ] = useState('');
   const [filters, setFilters] = useState<Record<string, string>>({});
+  const [selected, setSelected] = useState<GetTabOutputType['rows'][0] | null>(null);
 
   const load = () => getTab({ tab }).then(setData).catch((e) => setError(e.message ?? 'Failed to load'));
   useEffect(() => { load(); }, [tab]);
@@ -90,7 +92,10 @@ export default function TabPage({ tab, readOnly }: { tab: string; readOnly: bool
           ))}
         </div>
       ) : (
-        <ReportTable headers={data.headers} rows={rows} />
+        <>
+          <ReportTable headers={data.headers} rows={rows} onRowClick={setSelected} />
+          <ReportDetail headers={data.headers} row={selected} onClose={() => setSelected(null)} />
+        </>
       )}
     </div>
   );
