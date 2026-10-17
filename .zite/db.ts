@@ -84,6 +84,20 @@ export type ZiteAttachmentInput =
   | { url: string; filename?: string }
   | ZiteAttachment;
 
+/** A record in the "Profiles" table, as it is read back. */
+export type ProfilesRecordType = {
+  id: string;
+  /** Primary field. "Username" */
+  username?: string;
+  user?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Profiles" table. */
+export type ProfilesRecordInput = {
+  username: string | null;
+  user: string | string[] | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -94,6 +108,7 @@ export interface ZiteAuthUser {
 }
 
 export const zite = {
+  profiles: createTableClient<ProfilesRecordType, ProfilesRecordInput>('Profiles'), // "Profiles"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { createEndpoint, ZiteError } from 'zitejs/backend';
 import { sheetsFetch, range, HOME_TAB } from '../lib/sheets';
+import { ownerNames } from '../lib/profile';
 
 export default createEndpoint({
   description: 'Adds a compatibility report to a spreadsheet tab and logs it on Home',
@@ -13,7 +14,7 @@ export default createEndpoint({
     const headers: string[] = (head.values?.[0] ?? []).map((h: string) => String(h).trim());
     if (!headers.length) throw new ZiteError('This sheet has no header row.');
     const today = new Date().toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles' });
-    const name = [context.user.firstName, context.user.lastName].filter(Boolean).join(' ') || context.user.email;
+    const name = (await ownerNames(context.user)).display;
     const row = headers.map((h) => {
       const k = h.toLowerCase();
       if (k === 'date added') return today;

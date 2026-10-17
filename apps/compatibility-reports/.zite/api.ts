@@ -3,13 +3,27 @@
 import { createCaller } from 'zitejs/caller';
 
 import type { default as _AddReportEp } from '../src/api/addReport';
+import type { default as _DeleteReportEp } from '../src/api/deleteReport';
+import type { default as _GetProfileEp } from '../src/api/getProfile';
 import type { default as _GetTabEp } from '../src/api/getTab';
 import type { default as _ListTabsEp } from '../src/api/listTabs';
+import type { default as _MyReportsEp } from '../src/api/myReports';
+import type { default as _SaveProfileEp } from '../src/api/saveProfile';
 
 type _AddReportCfg = typeof _AddReportEp;
 export type AddReportInputType = NonNullable<_AddReportCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_AddReportCfg['execute']>[0]['input'];
 export type AddReportOutputType = Awaited<ReturnType<_AddReportCfg['execute']>>;
 export const addReport = createCaller<AddReportInputType, AddReportOutputType>('addReport');
+
+type _DeleteReportCfg = typeof _DeleteReportEp;
+export type DeleteReportInputType = NonNullable<_DeleteReportCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_DeleteReportCfg['execute']>[0]['input'];
+export type DeleteReportOutputType = Awaited<ReturnType<_DeleteReportCfg['execute']>>;
+export const deleteReport = createCaller<DeleteReportInputType, DeleteReportOutputType>('deleteReport');
+
+type _GetProfileCfg = typeof _GetProfileEp;
+export type GetProfileInputType = NonNullable<_GetProfileCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_GetProfileCfg['execute']>[0]['input'];
+export type GetProfileOutputType = Awaited<ReturnType<_GetProfileCfg['execute']>>;
+export const getProfile = createCaller<GetProfileInputType, GetProfileOutputType>('getProfile');
 
 type _GetTabCfg = typeof _GetTabEp;
 export type GetTabInputType = NonNullable<_GetTabCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_GetTabCfg['execute']>[0]['input'];
@@ -21,9 +35,23 @@ export type ListTabsInputType = NonNullable<_ListTabsCfg['inputSchema']> extends
 export type ListTabsOutputType = Awaited<ReturnType<_ListTabsCfg['execute']>>;
 export const listTabs = createCaller<ListTabsInputType, ListTabsOutputType>('listTabs');
 
+type _MyReportsCfg = typeof _MyReportsEp;
+export type MyReportsInputType = NonNullable<_MyReportsCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_MyReportsCfg['execute']>[0]['input'];
+export type MyReportsOutputType = Awaited<ReturnType<_MyReportsCfg['execute']>>;
+export const myReports = createCaller<MyReportsInputType, MyReportsOutputType>('myReports');
+
+type _SaveProfileCfg = typeof _SaveProfileEp;
+export type SaveProfileInputType = NonNullable<_SaveProfileCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_SaveProfileCfg['execute']>[0]['input'];
+export type SaveProfileOutputType = Awaited<ReturnType<_SaveProfileCfg['execute']>>;
+export const saveProfile = createCaller<SaveProfileInputType, SaveProfileOutputType>('saveProfile');
+
 
 export const api = {
   addReport,
+  deleteReport,
+  getProfile,
   getTab,
   listTabs,
+  myReports,
+  saveProfile,
 };

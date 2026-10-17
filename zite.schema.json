@@ -1,3 +1,34 @@
 {
-  "tables": []
+  "tables": [
+    {
+      "id": "tuY1psDgW1p",
+      "sdkName": "profiles",
+      "name": "Profiles",
+      "primaryFieldId": "fkmXQdSDcwX",
+      "fields": [
+        {
+          "id": "fkmXQdSDcwX",
+          "sdkName": "username",
+          "definition": {
+            "name": "Username",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f9XAEjmCfKQ",
+          "sdkName": "user",
+          "definition": {
+            "name": "User",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": true
+            }
+          }
+        }
+      ]
+    }
+  ]
 }
