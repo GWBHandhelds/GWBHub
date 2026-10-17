@@ -6,6 +6,7 @@ import { Loader2 } from 'lucide-react';
 import { listTabs } from 'zitejs/api';
 import Layout from './components/Layout';
 import TabPage from './components/TabPage';
+import { HIDDEN_TABS } from './lib/labels';
 
 export const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
@@ -24,7 +25,7 @@ export default function App() {
   useEffect(() => { document.documentElement.classList.add('dark'); }, []);
   useEffect(() => {
     if (!isLoading && !user) loginWithRedirect();
-    if (user) listTabs({}).then((r) => setTabs(r.tabs)).catch(() => setTabs([]));
+    if (user) listTabs({}).then((r) => setTabs(r.tabs.filter((t) => !HIDDEN_TABS.includes(t)))).catch(() => setTabs([]));
   }, [isLoading, user]);
 
   if (isLoading || !user || !tabs) return <Splash />;

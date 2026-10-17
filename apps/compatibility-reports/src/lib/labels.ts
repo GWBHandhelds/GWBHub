@@ -4,3 +4,6 @@ const LABELS: Record<string, string> = {
 };
 
 export const tabLabel = (tab: string) => LABELS[tab] ?? tab;
+
+// Tabs hidden from the app entirely.
+export const HIDDEN_TABS = ['PC Games On Android'];
