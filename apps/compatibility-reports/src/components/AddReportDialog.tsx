@@ -8,7 +8,7 @@ import { Label } from '@project/components/ui/label';
 import { Textarea } from '@project/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@project/components/ui/dialog';
-import { tabLabel } from '../lib/labels';
+import { tabLabel, isFieldVisible } from '../lib/labels';
 
 const AUTO = ['date added', 'uploaded by'];
 
@@ -44,14 +44,14 @@ export default function AddReportDialog({ tab, headers, options, suggestions, on
   const [open, setOpen] = useState(false);
   const [values, setValues] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
-  const fields = headers.filter((h) => h && !AUTO.includes(h.toLowerCase()));
+  const fields = headers.filter((h) => h && !AUTO.includes(h.toLowerCase()) && isFieldVisible(h, (k) => values[k]));
   const required = fields.find((h) => h.toLowerCase() === 'game name') ?? fields[0];
   const valid = !!values[required]?.trim();
 
   const submit = async () => {
     setSaving(true);
     try {
-      await addReport({ tab, values });
+      await addReport({ tab, values: Object.fromEntries(Object.entries(values).filter(([k]) => isFieldVisible(k, (x) => values[x]))) });
       toast.success('Report added');
       setValues({});
       setOpen(false);

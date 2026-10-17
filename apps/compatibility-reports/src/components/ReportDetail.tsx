@@ -1,6 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@project/components/ui/sheet';
 import { Badge } from '@project/components/ui/badge';
+import { isFieldVisible } from '../lib/labels';
 
 type Row = { rowNumber: number; values: string[] };
 
@@ -22,7 +23,7 @@ export default function ReportDetail({ headers, row, onClose }: { headers: strin
               </SheetDescription>
             </SheetHeader>
             <dl className="divide-y">
-              {headers.map((h, i) => i !== titleIdx && h && (
+              {headers.map((h, i) => i !== titleIdx && h && isFieldVisible(h, (k) => row.values[headers.indexOf(k)]) && (
                 <div key={h + i} className="py-3">
                   <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{h}</dt>
                   <dd className="mt-1 whitespace-pre-wrap break-words text-sm">

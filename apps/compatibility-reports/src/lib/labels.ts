@@ -23,3 +23,13 @@ export function TabIcons({ tab, className }: { tab: string; className?: string }
 
 // Tabs hidden from the app entirely.
 export const HIDDEN_TABS = ['PC Games On Android'];
+
+// When Emulator/App is DroidDeck, only these fields apply (Game Name is always kept).
+const DROIDDECK_FIELDS = ['emulator/app', 'game name', 'status', 'app version', 'proton/wine version', 'device',
+  'resolution', 'steam input', 'date added', 'uploaded by'];
+
+export function isFieldVisible(header: string, get: (h: string) => string | undefined) {
+  const app = (get('Emulator/App') ?? '').trim().toLowerCase();
+  if (app !== 'droiddeck') return true;
+  return DROIDDECK_FIELDS.includes(header.trim().toLowerCase());
+}
