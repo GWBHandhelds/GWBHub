@@ -11,6 +11,10 @@
     "googleDocs": {
       "type": "googleDocs",
       "connectionId": "svc_564895"
+    },
+    "github": {
+      "type": "github",
+      "connectionId": "svc_565607"
     }
   },
   "envVars": {
