@@ -4,7 +4,18 @@
     "basePublicIdentifier": "307e3d48d166c9ab"
   },
   "integrations": {
-    "googlesheets": { "type": "googlesheets", "connectionId": "svc_564893" },
-    "googleDocs": { "type": "googleDocs", "connectionId": "svc_564895" }
+    "googlesheets": {
+      "type": "googlesheets",
+      "connectionId": "svc_564893"
+    },
+    "googleDocs": {
+      "type": "googleDocs",
+      "connectionId": "svc_564895"
+    }
+  },
+  "envVars": {
+    "ZITE_STEAMGRIDDB_API_KEY": {
+      "description": "SteamGridDB API key used to search 16:9 game images"
+    }
   }
 }
