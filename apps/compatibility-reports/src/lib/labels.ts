@@ -21,7 +21,7 @@ export function TabIcons({ tab, className }: { tab: string; className?: string }
 }
 
 // Tabs hidden from the app entirely.
-export const HIDDEN_TABS: string[] = [];
+export const HIDDEN_TABS = ['Awesome Table Data'];
 
 // When Emulator/App is DroidDeck, only these fields apply (Game Name is always kept).
 const DROIDDECK_FIELDS = ['emulator/app', 'game name', 'status', 'app version', 'proton/wine version', 'device',
