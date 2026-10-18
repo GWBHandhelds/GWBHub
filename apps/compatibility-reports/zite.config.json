@@ -9,8 +9,8 @@
   "seoSettings": {
     "title": "GWBHub",
     "description": "A simple game hub for monitoring compatibility and performance of emulation on android as well as games ported to android.",
-    "thumbnailUrl": "",
-    "faviconUrl": ""
+    "thumbnailUrl": "https://images.fillout.com/orgid-895907/flowpublicid-3zpxkbjn4h/widgetid-default/hFhui7LR5owFu5z7VQwrpc/InShot_20260926_135209599.jpg",
+    "faviconUrl": "https://images.fillout.com/orgid-895907/flowpublicid-3zpxkbjn4h/widgetid-default/7EY5kYrpdWj5urBE4j56tk/file_00000000572471fdabcc7e35fdd1ec89.png"
   },
   "envVars": {
     "ZITE_STEAMGRIDDB_API_KEY": {
