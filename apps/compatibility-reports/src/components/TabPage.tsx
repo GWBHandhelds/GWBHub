@@ -7,6 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Search, X } from 'lucide-react';
 import ReportTable from './ReportTable';
 import ReportDetail from './ReportDetail';
+import HomeCards from './HomeCards';
+import WeeklySpotlight from './WeeklySpotlight';
 import AddReportDialog from './AddReportDialog';
 import { tabLabel, TabIcons } from '../lib/labels';
 const ALL = '__all__';
@@ -21,7 +23,7 @@ export default function TabPage({
   const [error, setError] = useState('');
   const [q, setQ] = useState('');
   const [filters, setFilters] = useState<Record<string, string>>({});
-  const [selected, setSelected] = useState<GetTabOutputType['rows'][0] | null>(null);
+  const [selected, setSelected] = useState<{ rowNumber: number; values: string[]; detail?: { headers: string[]; values: string[] } } | null>(null);
   const load = () => getTab({
     tab
   }).then(setData).catch(e => setError(e.message ?? 'Failed to load'));
@@ -47,6 +49,10 @@ export default function TabPage({
     return data.rows.filter(r => (!s || r.values.some(v => v.toLowerCase().includes(s))) && filterDefs.every(f => !filters[f.h] || r.values[f.c] === filters[f.h]));
   }, [data, q, filters, filterDefs]);
   return <div className="space-y-6">
+      {readOnly && <>
+          <p className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">Play more, tinker less.</p>
+          <WeeklySpotlight />
+        </>}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="flex items-center gap-3 text-3xl font-bold tracking-tight">
@@ -88,7 +94,8 @@ export default function TabPage({
         }} />)}
             </div>)}
         </div> : <>
-          <ReportTable headers={data.headers} rows={rows} onRowClick={setSelected} />
+          {readOnly ? <HomeCards headers={data.headers} rows={rows} onClick={setSelected} />
+            : <ReportTable headers={data.headers} rows={rows} onRowClick={setSelected} />}
           <ReportDetail headers={data.headers} row={selected} onClose={() => setSelected(null)} />
         </>}
     </div>;

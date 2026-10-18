@@ -42,7 +42,7 @@ export default function Layout({ tabs }: { tabs: string[] }) {
               </nav>
             </SheetContent>
           </Sheet>
-          <nav className="flex flex-1 gap-1 overflow-x-auto">
+          <nav className="flex flex-1 flex-wrap gap-1 overflow-hidden sm:flex-nowrap sm:overflow-x-auto">
             {tabs.map((t) => (
                 <NavLink
                   key={t}

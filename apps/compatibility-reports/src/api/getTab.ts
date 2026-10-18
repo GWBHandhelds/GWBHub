@@ -10,7 +10,11 @@ export default createEndpoint({
   inputSchema: z.object({ tab: z.string() }),
   outputSchema: z.object({
     headers: z.array(z.string()),
-    rows: z.array(z.object({ rowNumber: z.number(), values: z.array(z.string()) })),
+    rows: z.array(z.object({
+      rowNumber: z.number(),
+      values: z.array(z.string()),
+      detail: z.object({ headers: z.array(z.string()), values: z.array(z.string()) }).optional(),
+    })),
     options: z.record(z.array(z.string())),
     suggestions: z.record(z.array(z.string())),
     filterColumns: z.array(z.string()),
@@ -31,7 +35,11 @@ export default createEndpoint({
 
     const rows = values
       .slice(hasFilterRow ? 2 : 1)
-      .map((r, i) => ({ rowNumber: i + (hasFilterRow ? 3 : 2), values: headers.map((_, c) => String(r[c] ?? '').trim()) }))
+      .map((r, i) => ({
+        rowNumber: i + (hasFilterRow ? 3 : 2),
+        values: headers.map((_, c) => String(r[c] ?? '').trim()),
+        detail: undefined as { headers: string[]; values: string[] } | undefined,
+      }))
       .filter((r) => r.values.some((v) => v));
 
     const options: Record<string, string[]> = {};
@@ -76,6 +84,11 @@ export default createEndpoint({
         let match = gameCol >= 0 && name ? sheet.find((row, i) => i > 0 && String(row[gameCol] ?? '').trim().toLowerCase() === name) : undefined;
         if (!match) { const n = parseInt(r.values[rnIdx], 10); match = n > 0 ? sheet[n - 1] : undefined; }
         r.values[rnIdx] = col >= 0 && match ? String(match[col] ?? '').trim() : '';
+        if (match) {
+          const srcHeaders = (sheet[0] ?? []).map((h) => String(h).trim());
+          const keep = srcHeaders.map((h, i) => i).filter((i) => srcHeaders[i] && srcHeaders[i].toLowerCase() !== 'row number');
+          r.detail = { headers: keep.map((i) => srcHeaders[i]), values: keep.map((i) => String(match![i] ?? '').trim()) };
+        }
       });
       headers[rnIdx] = 'Uploaded By';
     }
@@ -86,6 +99,13 @@ export default createEndpoint({
       const uniq = [...new Set(rows.map((r) => r.values[c]).filter(Boolean))];
       if (uniq.length && uniq.length <= 60) suggestions[h] = uniq.sort();
     });
+
+    // Hide any "Row Number" column everywhere
+    const hideIdx = headers.findIndex((h) => h.toLowerCase() === 'row number');
+    if (hideIdx >= 0) {
+      headers.splice(hideIdx, 1);
+      rows.forEach((r) => r.values.splice(hideIdx, 1));
+    }
 
     return { headers, rows, options, suggestions, filterColumns: headers.filter((h) => filterColumns.has(h)) };
   },

@@ -9,6 +9,7 @@ import type { default as _GetTabEp } from '../src/api/getTab';
 import type { default as _ListTabsEp } from '../src/api/listTabs';
 import type { default as _MyReportsEp } from '../src/api/myReports';
 import type { default as _SaveProfileEp } from '../src/api/saveProfile';
+import type { default as _WeeklySpotlightEp } from '../src/api/weeklySpotlight';
 
 type _AddReportCfg = typeof _AddReportEp;
 export type AddReportInputType = NonNullable<_AddReportCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_AddReportCfg['execute']>[0]['input'];
@@ -45,6 +46,11 @@ export type SaveProfileInputType = NonNullable<_SaveProfileCfg['inputSchema']> e
 export type SaveProfileOutputType = Awaited<ReturnType<_SaveProfileCfg['execute']>>;
 export const saveProfile = createCaller<SaveProfileInputType, SaveProfileOutputType>('saveProfile');
 
+type _WeeklySpotlightCfg = typeof _WeeklySpotlightEp;
+export type WeeklySpotlightInputType = NonNullable<_WeeklySpotlightCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_WeeklySpotlightCfg['execute']>[0]['input'];
+export type WeeklySpotlightOutputType = Awaited<ReturnType<_WeeklySpotlightCfg['execute']>>;
+export const weeklySpotlight = createCaller<WeeklySpotlightInputType, WeeklySpotlightOutputType>('weeklySpotlight');
+
 
 export const api = {
   addReport,
@@ -54,4 +60,5 @@ export const api = {
   listTabs,
   myReports,
   saveProfile,
+  weeklySpotlight,
 };

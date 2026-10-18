@@ -3,9 +3,12 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '
 import { Badge } from '@project/components/ui/badge';
 import { isFieldVisible } from '../lib/labels';
 
-type Row = { rowNumber: number; values: string[] };
+type Row = { rowNumber: number; values: string[]; detail?: { headers: string[]; values: string[] } };
 
-export default function ReportDetail({ headers, row, onClose }: { headers: string[]; row: Row | null; onClose: () => void }) {
+export default function ReportDetail({ headers: baseHeaders, row, onClose }: { headers: string[]; row: Row | null; onClose: () => void }) {
+  // Home entries carry the full original record from their source tab
+  const headers = row?.detail?.headers ?? baseHeaders;
+  const values = row?.detail?.values ?? row?.values ?? [];
   const titleIdx = Math.max(0, headers.findIndex((h) => h.toLowerCase() === 'game name'));
   const statusIdx = headers.findIndex((h) => h.toLowerCase() === 'status');
   return (
@@ -14,25 +17,24 @@ export default function ReportDetail({ headers, row, onClose }: { headers: strin
         {row && (
           <>
             <SheetHeader className="space-y-2 border-b pb-4 text-left">
-              <SheetTitle className="text-2xl">{row.values[titleIdx] || 'Report'}</SheetTitle>
+              <SheetTitle className="text-2xl">{values[titleIdx] || 'Report'}</SheetTitle>
               <SheetDescription className="flex items-center gap-2">
-                {statusIdx >= 0 && row.values[statusIdx] && (
-                  <Badge className="rounded-full border-transparent bg-primary/15 text-primary shadow-none">{row.values[statusIdx]}</Badge>
+                {statusIdx >= 0 && values[statusIdx] && (
+                  <Badge className="rounded-full border-transparent bg-primary/15 text-primary shadow-none">{values[statusIdx]}</Badge>
                 )}
-                <span className="font-mono text-xs">Row {row.rowNumber}</span>
               </SheetDescription>
             </SheetHeader>
             <dl className="divide-y">
-              {headers.map((h, i) => i !== titleIdx && h && isFieldVisible(h, (k) => row.values[headers.indexOf(k)]) && (
+              {headers.map((h, i) => i !== titleIdx && h && h.toLowerCase() !== 'row number' && isFieldVisible(h, (k) => values[headers.indexOf(k)]) && (
                 <div key={h + i} className="py-3">
                   <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{h}</dt>
                   <dd className="mt-1 whitespace-pre-wrap break-words text-sm">
-                    {!row.values[i] ? <span className="text-muted-foreground">—</span>
-                      : /^https?:\/\//.test(row.values[i]) ? (
-                        <a href={row.values[i]} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 break-all text-primary hover:underline">
-                          {row.values[i]} <ExternalLink className="h-3 w-3 shrink-0" />
+                    {!values[i] ? <span className="text-muted-foreground">—</span>
+                      : /^https?:\/\//.test(values[i]) ? (
+                        <a href={values[i]} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 break-all text-primary hover:underline">
+                          {values[i]} <ExternalLink className="h-3 w-3 shrink-0" />
                         </a>
-                      ) : row.values[i]}
+                      ) : values[i]}
                   </dd>
                 </div>
               ))}
