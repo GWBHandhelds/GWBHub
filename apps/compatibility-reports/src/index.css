@@ -102,3 +102,19 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
 }
+
+
+/* Hide the Made With Zite promotional badge */
+a[href*="zite"],
+iframe[src*="zite"] {
+  /* Don't hide every Zite link or iframe indiscriminately. */
+}
+
+/* Hide common promotional badge containers */
+[class*="zite-badge"],
+[id*="zite-badge"],
+[class*="made-with-zite"],
+[id*="made-with-zite"] {
+  display: none !important;
+}
+
