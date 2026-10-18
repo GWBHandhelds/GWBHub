@@ -1,5 +1,7 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Gamepad2, LogOut } from 'lucide-react';
+import { useState } from 'react';
+import { NavLink, Outlet } from 'react-router-dom';
+import { Gamepad2, LogOut, Settings, Info } from 'lucide-react';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@project/components/ui/sheet';
 import { useAuth, logout } from 'zitejs/auth';
 import { Button } from '@project/components/ui/button';
 import { cn } from '@project/components/lib/utils';
@@ -8,16 +10,38 @@ import { tabLabel, TabIcons } from '../lib/labels';
 
 export default function Layout({ tabs }: { tabs: string[] }) {
   const { user } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-20 border-b bg-background/85 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
-          <Link to="/settings" title="Settings" className="flex items-center gap-2 font-bold transition-opacity hover:opacity-80">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-              <Gamepad2 className="h-4 w-4" />
-            </span>
-            <span className="hidden sm:inline">GWB Hub</span>
-          </Link>
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+            <SheetTrigger asChild>
+              <button title="Menu" className="flex items-center gap-2 font-bold transition-opacity hover:opacity-80">
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
+                  <Gamepad2 className="h-4 w-4" />
+                </span>
+                <span className="hidden sm:inline">GWB Hub</span>
+              </button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-72">
+              <SheetHeader className="text-left">
+                <SheetTitle className="flex items-center gap-2">
+                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground"><Gamepad2 className="h-4 w-4" /></span>
+                  GWB Hub
+                </SheetTitle>
+              </SheetHeader>
+              <nav className="mt-6 grid gap-1">
+                {[{ to: '/settings', label: 'Settings', Icon: Settings }, { to: '/about', label: 'About', Icon: Info }].map(({ to, label, Icon }) => (
+                  <NavLink key={to} to={to} onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) => cn('flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
+                      isActive ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground')}>
+                    <Icon className="h-4 w-4" />{label}
+                  </NavLink>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
           <nav className="flex flex-1 gap-1 overflow-x-auto">
             {tabs.map((t) => (
                 <NavLink

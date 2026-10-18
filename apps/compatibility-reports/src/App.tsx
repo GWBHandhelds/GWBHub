@@ -7,6 +7,7 @@ import { listTabs } from 'zitejs/api';
 import Layout from './components/Layout';
 import TabPage from './components/TabPage';
 import SettingsPage from './pages/SettingsPage';
+import AboutPage from './pages/AboutPage';
 import { HIDDEN_TABS } from './lib/labels';
 import { slug } from './lib/slug';
 
@@ -39,6 +40,7 @@ export default function App() {
             <Route key={t} path={`/${slug(t)}`} element={<TabPage key={t} tab={t} readOnly={t === 'Home'} />} />
           ))}
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<Navigate to={`/${slug(tabs.includes('Home') ? 'Home' : tabs[0] ?? '')}`} replace />} />
         </Route>
       </Routes>
