@@ -2,15 +2,11 @@ import { createElement } from 'react';
 import { Monitor, PcCase, Smartphone, Home, type LucideIcon } from 'lucide-react';
 import { useAppConfig } from './appConfig';
 
-// Display names for sheet tabs (the Google Sheet tab names stay unchanged).
-const LABELS: Record<string, string> = {
-  'Awesome Table Data': 'PC Games On Android',
-};
-
-export const tabLabel = (tab: string) => LABELS[tab] ?? tab;
+// Display the actual spreadsheet tab names.
+export const tabLabel = (tab: string) => tab;
 
 const ICONS: Record<string, LucideIcon[]> = {
-  'Awesome Table Data': [Monitor, PcCase],
+  'PC Games On Android': [Monitor, PcCase],
   'Ports On Android': [Smartphone],
   Home: [Home],
 };
@@ -25,7 +21,7 @@ export function TabIcons({ tab, className }: { tab: string; className?: string }
 }
 
 // Tabs hidden from the app entirely.
-export const HIDDEN_TABS = ['PC Games On Android'];
+export const HIDDEN_TABS: string[] = [];
 
 // When Emulator/App is DroidDeck, only these fields apply (Game Name is always kept).
 const DROIDDECK_FIELDS = ['emulator/app', 'game name', 'status', 'app version', 'proton/wine version', 'device',

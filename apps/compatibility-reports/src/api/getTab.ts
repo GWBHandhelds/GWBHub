@@ -64,10 +64,8 @@ export default createEndpoint({
     const rnIdx = headers.findIndex((h) => h.toLowerCase() === 'row number');
     const srcIdx = headers.findIndex((h) => h.toLowerCase() === 'source');
     if (input.tab === HOME_TAB && rnIdx >= 0 && srcIdx >= 0) {
-      // Home rows labelled "PC Games On Android" actually live in "Awesome Table Data"
-      const ALIAS: Record<string, string> = { 'PC Games On Android': 'Awesome Table Data' };
-      const src = (s: string) => ALIAS[s] ?? s;
-      const sources = [...new Set(rows.map((r) => src(r.values[srcIdx])).filter(Boolean))];
+      const src = (s: string) => s;
+const sources = [...new Set(rows.map((r) => src(r.values[srcIdx])).filter(Boolean))];
       const byTab: Record<string, string[][]> = {};
       await Promise.all(sources.map(async (s) => {
         const res = await sheetsFetch(`/values/${range(s, 'A1:AZ')}`).catch(() => null);
