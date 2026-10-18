@@ -112,6 +112,7 @@ declare global {
   namespace NodeJS {
     interface ProcessEnv {
       "ZITE_APP_URL": string;
+      "ZITE_STEAMGRIDDB_API_KEY": string;
     }
   }
 }

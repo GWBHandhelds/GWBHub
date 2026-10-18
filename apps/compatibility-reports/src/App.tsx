@@ -10,6 +10,7 @@ import SettingsPage from './pages/SettingsPage';
 import AboutPage from './pages/AboutPage';
 import { HIDDEN_TABS } from './lib/labels';
 import { slug } from './lib/slug';
+import { AppConfigProvider } from './lib/appConfig';
 
 function Splash() {
   return (
@@ -33,6 +34,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <AppConfigProvider tabs={tabs}>
       <Toaster />
       <Routes>
         <Route element={<Layout tabs={tabs} />}>
@@ -44,6 +46,7 @@ export default function App() {
           <Route path="*" element={<Navigate to={`/${slug(tabs.includes('Home') ? 'Home' : tabs[0] ?? '')}`} replace />} />
         </Route>
       </Routes>
+      </AppConfigProvider>
     </BrowserRouter>
   );
 }

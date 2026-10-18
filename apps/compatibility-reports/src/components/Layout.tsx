@@ -7,6 +7,17 @@ import { Button } from '@project/components/ui/button';
 import { cn } from '@project/components/lib/utils';
 import { slug } from '../lib/slug';
 import { tabLabel, TabIcons } from '../lib/labels';
+import { useAppConfig } from '../lib/appConfig';
+
+function Logo() {
+  const custom = useAppConfig().icons.logo;
+  if (custom) return <img src={custom} alt="GWB Hub" className="h-8 w-8 rounded-lg object-contain" />;
+  return (
+    <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
+      <Gamepad2 className="h-4 w-4" />
+    </span>
+  );
+}
 
 export default function Layout({ tabs }: { tabs: string[] }) {
   const { user } = useAuth();
@@ -18,16 +29,14 @@ export default function Layout({ tabs }: { tabs: string[] }) {
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <button title="Menu" className="flex items-center gap-2 font-bold transition-opacity hover:opacity-80">
-                <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-                  <Gamepad2 className="h-4 w-4" />
-                </span>
+                <Logo />
                 <span className="hidden sm:inline">GWB Hub</span>
               </button>
             </SheetTrigger>
             <SheetContent side="left" className="w-72">
               <SheetHeader className="text-left">
                 <SheetTitle className="flex items-center gap-2">
-                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground"><Gamepad2 className="h-4 w-4" /></span>
+                  <Logo />
                   GWB Hub
                 </SheetTitle>
               </SheetHeader>

@@ -2,10 +2,12 @@ import { ExternalLink } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@project/components/ui/sheet';
 import { Badge } from '@project/components/ui/badge';
 import { isFieldVisible } from '../lib/labels';
+import { useAppConfig, gameKey } from '../lib/appConfig';
 
 type Row = { rowNumber: number; values: string[]; detail?: { headers: string[]; values: string[] } };
 
 export default function ReportDetail({ headers: baseHeaders, row, onClose }: { headers: string[]; row: Row | null; onClose: () => void }) {
+  const { images } = useAppConfig();
   // Home entries carry the full original record from their source tab
   const headers = row?.detail?.headers ?? baseHeaders;
   const values = row?.detail?.values ?? row?.values ?? [];
@@ -16,6 +18,9 @@ export default function ReportDetail({ headers: baseHeaders, row, onClose }: { h
       <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
         {row && (
           <>
+            {images[gameKey(values[titleIdx] ?? '')] && (
+              <img src={images[gameKey(values[titleIdx] ?? '')]} alt="" className="mb-4 mt-6 aspect-video w-full rounded-lg object-cover" />
+            )}
             <SheetHeader className="space-y-2 border-b pb-4 text-left">
               <SheetTitle className="text-2xl">{values[titleIdx] || 'Report'}</SheetTitle>
               <SheetDescription className="flex items-center gap-2">

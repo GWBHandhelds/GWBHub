@@ -9,6 +9,7 @@ import { Textarea } from '@project/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@project/components/ui/dialog';
 import { tabLabel, isFieldVisible } from '../lib/labels';
+import GameImagePicker from './GameImagePicker';
 
 const AUTO = ['date added', 'uploaded by'];
 
@@ -44,6 +45,7 @@ export default function AddReportDialog({ tab, headers, options, suggestions, on
   const [open, setOpen] = useState(false);
   const [values, setValues] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
+  const [pickFor, setPickFor] = useState('');
   const fields = headers.filter((h) => h && !AUTO.includes(h.toLowerCase()) && isFieldVisible(h, (k) => values[k]));
   const required = fields.find((h) => h.toLowerCase() === 'game name') ?? fields[0];
   const valid = !!values[required]?.trim();
@@ -52,7 +54,8 @@ export default function AddReportDialog({ tab, headers, options, suggestions, on
     setSaving(true);
     try {
       await addReport({ tab, values: Object.fromEntries(Object.entries(values).filter(([k]) => isFieldVisible(k, (x) => values[x]))) });
-      toast.success('Report added');
+      toast.success('Report added — pick a cover image');
+      setPickFor(values[required]?.trim() ?? '');
       setValues({});
       setOpen(false);
       onAdded();
@@ -64,6 +67,8 @@ export default function AddReportDialog({ tab, headers, options, suggestions, on
   };
 
   return (
+    <>
+    <GameImagePicker open={!!pickFor} onOpenChange={(o) => !o && setPickFor('')} tab={tab} gameName={pickFor} />
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button><Plus className="mr-1 h-4 w-4" />Add report</Button>
@@ -89,5 +94,6 @@ export default function AddReportDialog({ tab, headers, options, suggestions, on
         </DialogFooter>
       </DialogContent>
     </Dialog>
+    </>
   );
 }

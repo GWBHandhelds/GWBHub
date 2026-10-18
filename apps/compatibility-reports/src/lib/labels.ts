@@ -1,5 +1,6 @@
 import { createElement } from 'react';
 import { Monitor, PcCase, Smartphone, Home, type LucideIcon } from 'lucide-react';
+import { useAppConfig } from './appConfig';
 
 // Display names for sheet tabs (the Google Sheet tab names stay unchanged).
 const LABELS: Record<string, string> = {
@@ -15,6 +16,8 @@ const ICONS: Record<string, LucideIcon[]> = {
 };
 
 export function TabIcons({ tab, className }: { tab: string; className?: string }) {
+  const custom = useAppConfig().icons[tab];
+  if (custom) return createElement('img', { src: custom, alt: '', className: `${className ?? ''} object-contain` });
   const icons = ICONS[tab];
   if (!icons) return null;
   return createElement('span', { className: 'inline-flex items-center gap-0.5' },

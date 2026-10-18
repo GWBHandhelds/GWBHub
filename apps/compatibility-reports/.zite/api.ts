@@ -3,12 +3,17 @@
 import { createCaller } from 'zitejs/caller';
 
 import type { default as _AddReportEp } from '../src/api/addReport';
+import type { default as _DeleteAccountEp } from '../src/api/deleteAccount';
 import type { default as _DeleteReportEp } from '../src/api/deleteReport';
+import type { default as _GetAppConfigEp } from '../src/api/getAppConfig';
 import type { default as _GetProfileEp } from '../src/api/getProfile';
 import type { default as _GetTabEp } from '../src/api/getTab';
 import type { default as _ListTabsEp } from '../src/api/listTabs';
 import type { default as _MyReportsEp } from '../src/api/myReports';
 import type { default as _SaveProfileEp } from '../src/api/saveProfile';
+import type { default as _SearchGameImagesEp } from '../src/api/searchGameImages';
+import type { default as _SetGameImageEp } from '../src/api/setGameImage';
+import type { default as _SetIconEp } from '../src/api/setIcon';
 import type { default as _WeeklySpotlightEp } from '../src/api/weeklySpotlight';
 
 type _AddReportCfg = typeof _AddReportEp;
@@ -16,10 +21,20 @@ export type AddReportInputType = NonNullable<_AddReportCfg['inputSchema']> exten
 export type AddReportOutputType = Awaited<ReturnType<_AddReportCfg['execute']>>;
 export const addReport = createCaller<AddReportInputType, AddReportOutputType>('addReport');
 
+type _DeleteAccountCfg = typeof _DeleteAccountEp;
+export type DeleteAccountInputType = NonNullable<_DeleteAccountCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_DeleteAccountCfg['execute']>[0]['input'];
+export type DeleteAccountOutputType = Awaited<ReturnType<_DeleteAccountCfg['execute']>>;
+export const deleteAccount = createCaller<DeleteAccountInputType, DeleteAccountOutputType>('deleteAccount');
+
 type _DeleteReportCfg = typeof _DeleteReportEp;
 export type DeleteReportInputType = NonNullable<_DeleteReportCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_DeleteReportCfg['execute']>[0]['input'];
 export type DeleteReportOutputType = Awaited<ReturnType<_DeleteReportCfg['execute']>>;
 export const deleteReport = createCaller<DeleteReportInputType, DeleteReportOutputType>('deleteReport');
+
+type _GetAppConfigCfg = typeof _GetAppConfigEp;
+export type GetAppConfigInputType = NonNullable<_GetAppConfigCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_GetAppConfigCfg['execute']>[0]['input'];
+export type GetAppConfigOutputType = Awaited<ReturnType<_GetAppConfigCfg['execute']>>;
+export const getAppConfig = createCaller<GetAppConfigInputType, GetAppConfigOutputType>('getAppConfig');
 
 type _GetProfileCfg = typeof _GetProfileEp;
 export type GetProfileInputType = NonNullable<_GetProfileCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_GetProfileCfg['execute']>[0]['input'];
@@ -46,6 +61,21 @@ export type SaveProfileInputType = NonNullable<_SaveProfileCfg['inputSchema']> e
 export type SaveProfileOutputType = Awaited<ReturnType<_SaveProfileCfg['execute']>>;
 export const saveProfile = createCaller<SaveProfileInputType, SaveProfileOutputType>('saveProfile');
 
+type _SearchGameImagesCfg = typeof _SearchGameImagesEp;
+export type SearchGameImagesInputType = NonNullable<_SearchGameImagesCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_SearchGameImagesCfg['execute']>[0]['input'];
+export type SearchGameImagesOutputType = Awaited<ReturnType<_SearchGameImagesCfg['execute']>>;
+export const searchGameImages = createCaller<SearchGameImagesInputType, SearchGameImagesOutputType>('searchGameImages');
+
+type _SetGameImageCfg = typeof _SetGameImageEp;
+export type SetGameImageInputType = NonNullable<_SetGameImageCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_SetGameImageCfg['execute']>[0]['input'];
+export type SetGameImageOutputType = Awaited<ReturnType<_SetGameImageCfg['execute']>>;
+export const setGameImage = createCaller<SetGameImageInputType, SetGameImageOutputType>('setGameImage');
+
+type _SetIconCfg = typeof _SetIconEp;
+export type SetIconInputType = NonNullable<_SetIconCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_SetIconCfg['execute']>[0]['input'];
+export type SetIconOutputType = Awaited<ReturnType<_SetIconCfg['execute']>>;
+export const setIcon = createCaller<SetIconInputType, SetIconOutputType>('setIcon');
+
 type _WeeklySpotlightCfg = typeof _WeeklySpotlightEp;
 export type WeeklySpotlightInputType = NonNullable<_WeeklySpotlightCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_WeeklySpotlightCfg['execute']>[0]['input'];
 export type WeeklySpotlightOutputType = Awaited<ReturnType<_WeeklySpotlightCfg['execute']>>;
@@ -54,11 +84,16 @@ export const weeklySpotlight = createCaller<WeeklySpotlightInputType, WeeklySpot
 
 export const api = {
   addReport,
+  deleteAccount,
   deleteReport,
+  getAppConfig,
   getProfile,
   getTab,
   listTabs,
   myReports,
   saveProfile,
+  searchGameImages,
+  setGameImage,
+  setIcon,
   weeklySpotlight,
 };

@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { Trash2 } from 'lucide-react';
+import { Trash2, Image as ImageIcon } from 'lucide-react';
+import GameImagePicker from '../components/GameImagePicker';
+import IconManager from '../components/IconManager';
+import DeleteAccount from '../components/DeleteAccount';
+import { useAppConfig, gameKey } from '../lib/appConfig';
 import { myReports, deleteReport, MyReportsOutputType } from 'zitejs/api';
 import { Button } from '@project/components/ui/button';
 import { Badge } from '@project/components/ui/badge';
@@ -19,6 +23,8 @@ export default function SettingsPage() {
   const [reports, setReports] = useState<Report[] | null>(null);
   const [open, setOpen] = useState<Report | null>(null);
   const [toDelete, setToDelete] = useState<Report | null>(null);
+  const [pick, setPick] = useState<Report | null>(null);
+  const { images } = useAppConfig();
 
   const load = () => myReports({}).then((r) => setReports(r.reports)).catch(() => setReports([]));
   useEffect(() => { load(); }, []);
@@ -54,11 +60,17 @@ export default function SettingsPage() {
           <ul className="divide-y overflow-hidden rounded-xl border bg-card">
             {reports.map((r) => (
               <li key={r.tab + r.rowNumber} className="flex cursor-pointer items-center gap-3 px-4 py-3 hover:bg-muted/40" onClick={() => setOpen(r)}>
+                <div className="aspect-video w-20 shrink-0 overflow-hidden rounded-md bg-muted">
+                  {images[gameKey(r.gameName)] && <img src={images[gameKey(r.gameName)]} alt="" className="h-full w-full object-cover" />}
+                </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold">{r.gameName || 'Untitled'}</p>
                   <p className="truncate text-xs text-muted-foreground">{tabLabel(r.tab)}{r.device && ` · ${r.device}`}{r.dateAdded && ` · ${r.dateAdded}`}</p>
                 </div>
                 {r.status && <Badge className="rounded-full border-transparent bg-primary/15 text-primary shadow-none">{r.status}</Badge>}
+                <Button variant="ghost" size="icon" aria-label="Change image" onClick={(e) => { e.stopPropagation(); setPick(r); }}>
+                  <ImageIcon className="h-4 w-4" />
+                </Button>
                 <Button variant="ghost" size="icon" aria-label="Delete report" onClick={(e) => { e.stopPropagation(); setToDelete(r); }}>
                   <Trash2 className="h-4 w-4 text-destructive" />
                 </Button>
@@ -67,6 +79,9 @@ export default function SettingsPage() {
           </ul>
         )}
       </section>
+      <IconManager />
+      <DeleteAccount />
+      <GameImagePicker open={!!pick} onOpenChange={(o) => !o && setPick(null)} tab={pick?.tab ?? ''} gameName={pick?.gameName ?? ''} />
       <ReportDetail headers={open?.headers ?? []} row={open} onClose={() => setOpen(null)} />
       <AlertDialog open={!!toDelete} onOpenChange={(o) => !o && setToDelete(null)}>
         <AlertDialogContent>

@@ -98,6 +98,40 @@ export type ProfilesRecordInput = {
   user: string | string[] | null;
 };
 
+/** A record in the "Report Images" table, as it is read back. */
+export type ReportImagesRecordType = {
+  id: string;
+  /** Primary field. "Game Key" */
+  gameKey?: string;
+  tab?: string;
+  gameName?: string;
+  imageUrl?: string;
+  chosenBy?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Report Images" table. */
+export type ReportImagesRecordInput = {
+  gameKey: string | null;
+  tab: string | null;
+  gameName: string | null;
+  imageUrl: string | null;
+  chosenBy: string | string[] | null;
+};
+
+/** A record in the "Custom Icons" table, as it is read back. */
+export type CustomIconsRecordType = {
+  id: string;
+  /** Primary field. "Icon Key" */
+  iconKey?: string;
+  imageUrl?: string;
+};
+
+/** What you may write when creating or updating a record in the "Custom Icons" table. */
+export type CustomIconsRecordInput = {
+  iconKey: string | null;
+  imageUrl: string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -109,6 +143,8 @@ export interface ZiteAuthUser {
 
 export const zite = {
   profiles: createTableClient<ProfilesRecordType, ProfilesRecordInput>('Profiles'), // "Profiles"
+  reportImages: createTableClient<ReportImagesRecordType, ReportImagesRecordInput>('ReportImages'), // "Report Images"
+  customIcons: createTableClient<CustomIconsRecordType, CustomIconsRecordInput>('CustomIcons'), // "Custom Icons"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

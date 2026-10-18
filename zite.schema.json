@@ -29,6 +29,89 @@
           }
         }
       ]
+    },
+    {
+      "id": "taVXTHXTfcW",
+      "sdkName": "reportImages",
+      "name": "Report Images",
+      "primaryFieldId": "f2h4rxvSURD",
+      "fields": [
+        {
+          "id": "f2h4rxvSURD",
+          "sdkName": "gameKey",
+          "definition": {
+            "name": "Game Key",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffRKn24cxqG",
+          "sdkName": "tab",
+          "definition": {
+            "name": "Tab",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fvhVEcpzCWA",
+          "sdkName": "gameName",
+          "definition": {
+            "name": "Game Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgpGSSwZpLN",
+          "sdkName": "imageUrl",
+          "definition": {
+            "name": "Image Url",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "fqAPtRkBm1W",
+          "sdkName": "chosenBy",
+          "definition": {
+            "name": "Chosen By",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t7D9k9X8E3N",
+      "sdkName": "customIcons",
+      "name": "Custom Icons",
+      "primaryFieldId": "fudexNwoTEN",
+      "fields": [
+        {
+          "id": "fudexNwoTEN",
+          "sdkName": "iconKey",
+          "definition": {
+            "name": "Icon Key",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fhZw9Uo8RR5",
+          "sdkName": "imageUrl",
+          "definition": {
+            "name": "Image Url",
+            "type": "url",
+            "template": {}
+          }
+        }
+      ]
     }
   ]
 }

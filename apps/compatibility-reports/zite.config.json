@@ -11,5 +11,10 @@
     "description": "A simple game hub for monitoring compatibility and performance of emulation on android as well as games ported to android.",
     "thumbnailUrl": "",
     "faviconUrl": ""
+  },
+  "envVars": {
+    "ZITE_STEAMGRIDDB_API_KEY": {
+      "description": "SteamGridDB API key used to search 16:9 game images"
+    }
   }
 }
