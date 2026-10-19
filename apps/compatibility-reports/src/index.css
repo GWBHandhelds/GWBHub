@@ -104,7 +104,9 @@
 }
 
 
-/* Hide the Made With Zite branding */
-.branding-pill-made-with {
+
+/* Hide the entire Made With Zite badge, including logo and close button */
+body > div:has(> a.branding-pill) {
   display: none !important;
 }
+
