@@ -102,3 +102,15 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
 }
+
+
+/* Hide the Made With Zite promotional badge */
+[class*="zite-badge"],
+[id*="zite-badge"],
+[class*="made-with-zite"],
+[id*="made-with-zite"],
+a[href*="zite.dev"][aria-label*="Made With Zite"],
+a[href*="zite.dev"][title*="Made With Zite"] {
+  display: none !important;
+}
+
