@@ -25,26 +25,12 @@ export default function App() {
   const [tabs, setTabs] = useState<string[] | null>(null);
 
   useEffect(() => { document.documentElement.classList.add('dark'); }, []);
-  
-useEffect(() => {
-  if (!isLoading) {
-    listTabs({})
-      .then((r) =>
-        setTabs(
-          r.tabs
-            .filter((t) => !HIDDEN_TABS.includes(t))
-            .sort(
-              (a, b) =>
-                Number(b === 'Home') - Number(a === 'Home')
-            )
-        )
-      )
-      .catch(() => setTabs([]));
-  }
-}, [isLoading]);
+  useEffect(() => {
+    if (!isLoading && !user) loginWithRedirect();
+    if (user) listTabs({}).then((r) => setTabs(r.tabs.filter((t) => !HIDDEN_TABS.includes(t)).sort((a, b) => Number(b === 'Home') - Number(a === 'Home')))).catch(() => setTabs([]));
+  }, [isLoading, user]);
 
-if (isLoading || !tabs) return <Splash />;
-
+  if (isLoading || !user || !tabs) return <Splash />;
 
   return (
     <BrowserRouter>
