@@ -1,5 +1,5 @@
 {
-  "name": "compatibility-reports",
+  "name": "GWBHub",
   "private": true,
   "workspaces": [
     "apps/*",
