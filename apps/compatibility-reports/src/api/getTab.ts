@@ -58,7 +58,6 @@ export default createEndpoint({
       const res = await sheetsFetch(`/values/${encodeURIComponent(ref)}`).catch(() => null);
       options[h] = [...new Set<string>((res?.values ?? []).flat().map((v: any) => String(v).trim()).filter(Boolean))];
     }));
-    Object.keys(options).forEach((h) => filterColumns.add(h));
 
     // Home: swap "Row Number" for who uploaded the report in its source tab
     const rnIdx = headers.findIndex((h) => h.toLowerCase() === 'row number');
