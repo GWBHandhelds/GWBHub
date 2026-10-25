@@ -9,6 +9,8 @@ declare namespace NodeJS {
     ZITE_GOOGLESHEETS_ACCESS_TOKEN: string;
     /** googleDocs access token (googleDocs) */
     ZITE_GOOGLEDOCS_ACCESS_TOKEN: string;
+    /** github access token (github) */
+    ZITE_GITHUB_ACCESS_TOKEN: string;
     /** SteamGridDB API key used to search 16:9 game images */
     ZITE_STEAMGRIDDB_API_KEY: string;
     [key: string]: string | undefined;

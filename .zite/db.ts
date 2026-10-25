@@ -132,6 +132,187 @@ export type CustomIconsRecordInput = {
   imageUrl: string | null;
 };
 
+/** A record in the "PC Games On Android" table, as it is read back. */
+export type PcGamesOnAndroidRecordType = {
+  id: string;
+  gameName?: "GameNative" | "WinNative" | "GameHub" | "GameHub Lite" | "BannerHub" | "DroidDeck" | string;
+  /** Primary field. "Status" */
+  status?: string;
+  appVersion?: "Perfect" | "Unplayable" | "Playable" | "In Game" | string;
+  protonWineVersion?: "v1.2.0" | "v0.6.2-beta" | "v6.2.1" | "v5.1.7" | "v3.8.1" | "v6.1.2" | "v1.1.1" | "v6.3.0" | "v0.7.1-beta" | "v6.0.9" | "v1.1.0" | "v5.1.4" | "v0.9.0" | "v0.4.0" | string;
+  device?: "proton-11.0.-1-arm64ec-1" | "Proton 10.0-4 arm64ec-1" | "proton11.0-arm64x" | "Proton 10.0.99-arm64ec-ntsync-1" | "proton10.0-arm64x-2" | "proton-9.0-x86_64" | "proton9.0-arm64x-3" | "proton-10.0-arm64ec" | "Proton 11.0-b5-arm64-steam-unixlib-1" | "Proton10.0-arm64x-2" | "proton-9.0-arm64ec" | "Proton11.0-arm64x" | "Proton11.0-b5-arm64ec-steam-unixlib-1" | "Proton Experimental ARM64 (Compatible)" | string;
+  resolution?: "RedMagic 11 Pro" | "Ayaneo Pocket Air Mini (3GB)" | "Ayn Odin 2 Mini Pro" | "Ayn Odin 2 Portal Pro" | "Ayn Thor Base" | "Retroid Pocket 4 Pro" | "RedMagic 11 Pro (24GB)" | string;
+  audioDriver?: "1280x720 (16:9)" | "800x600 (4:3)" | "1600x720 (20:9)" | "1280x960 (4:3)" | "1600x900 (16:9)" | "640x480 (4:3)" | "1920x1080 (16:9)" | "1590x720 (20:9)" | string;
+  graphicsDriver?: "Pulse" | string;
+  driverVersion?: "Turnip (Adreno)" | "Wrapper" | "System" | "Vortek (Universal)" | string;
+  dxWrapper?: "[StevenMXZ] Turnip Gen8 V25" | "System" | "N/A" | "Turnip_v26.1.0_R4" | "turnip_v26.1.0_b12" | "[Mr. Purple Turnip] turnip_mrpurple_T26-toasted.adpkg" | "[StevenMXZ] Turnip v26.2.0-R8" | "Turnip_v26.0.0_R8_b4" | "turnip_v26.0.0_R8_b12" | "Turnip_v26.1.0_b8" | "8eGen5-842.8" | "turnip_v26.1.0_b8" | "turnip_v26.1.0_R4" | "[GameHub Adreno 8xx] 842.8" | "[KIMCHI Turnip] v26.0.0 - Revision 8 + super beta 8xx support" | "Turnip_v26.2.0_b4" | "Turnip_v26.0.0_R8" | "Turnip_v26.1.0_b9" | "a8xx-gen8-V21" | "Turnip_v25.0.0_R1" | string;
+  dxvkVkd3DVersion?: "DXVK" | "DXVK+VKD3D" | "VKD3D" | string;
+  steamType?: "2.7.1" | "1.12.0-sarek-dasync-dv8k-0" | "dxvk-2.3.1" | "dxvk-2.6.1-async" | "dxvk-2.7.1-1-async" | "2.6.1-gplasync" | "dxvk-v1.11.1-mali-fix" | "1.12.0-sarek-0" | "2.4.1-gplasync" | "dxvk-3.0-1-async" | "dxvk-v2.7.1-async" | "dxvk-2.3.1-async" | "dxvk-v2.6.1-async" | "dxvk-v2.7.1-1-async" | "vkd3d-proton-3.0.1" | "async-1.10.3" | "dxvk-2.6-1-async" | "dxvk-1.10.3" | "dxvk-2.4.1-async" | string;
+  maxDeviceMemory?: "N/A" | "Client/Launcher" | string;
+  adrenoToolsTurnip?: "0 (Default)" | "1024 MB" | string;
+  startupSelection?: boolean;
+  _32BitEmulator?: "Essential (Only essential services)" | "Aggressive (Stop all services)" | "N/A" | string;
+  _64BitEmulator?: "FEXCore" | "N/A" | string;
+  box64FexCoreVersion?: "FEXCore" | "N/A" | "Box64" | string;
+  box64FexCorePreset?: "2603" | "2608-0" | "Fex-20260103" | "Fex_20260813" | "Fex-20260813" | "2512" | "2608-unix-0" | "Fex-20260509" | "Fex_20260913" | "0.3.6" | "2604-0" | "Fex-20250910" | string;
+  steamInput?: "Performance" | "Extreme TSO" | "Extreme" | "Intermediate" | "Game Preset" | string;
+  xinputApi?: boolean;
+  directInputApi?: boolean;
+  directInputMapper?: boolean;
+  additionalInfo?: "Standard" | "No" | "N/A" | string;
+  dateAdded?: string;
+  /** "Uploaded By". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  uploadedBy?: string;
+};
+
+/** What you may write when creating or updating a record in the "PC Games On Android" table. */
+export type PcGamesOnAndroidRecordInput = {
+  gameName: "GameNative" | "WinNative" | "GameHub" | "GameHub Lite" | "BannerHub" | "DroidDeck" | string | null;
+  status: string | null;
+  appVersion: "Perfect" | "Unplayable" | "Playable" | "In Game" | string | null;
+  protonWineVersion: "v1.2.0" | "v0.6.2-beta" | "v6.2.1" | "v5.1.7" | "v3.8.1" | "v6.1.2" | "v1.1.1" | "v6.3.0" | "v0.7.1-beta" | "v6.0.9" | "v1.1.0" | "v5.1.4" | "v0.9.0" | "v0.4.0" | string | null;
+  device: "proton-11.0.-1-arm64ec-1" | "Proton 10.0-4 arm64ec-1" | "proton11.0-arm64x" | "Proton 10.0.99-arm64ec-ntsync-1" | "proton10.0-arm64x-2" | "proton-9.0-x86_64" | "proton9.0-arm64x-3" | "proton-10.0-arm64ec" | "Proton 11.0-b5-arm64-steam-unixlib-1" | "Proton10.0-arm64x-2" | "proton-9.0-arm64ec" | "Proton11.0-arm64x" | "Proton11.0-b5-arm64ec-steam-unixlib-1" | "Proton Experimental ARM64 (Compatible)" | string | null;
+  resolution: "RedMagic 11 Pro" | "Ayaneo Pocket Air Mini (3GB)" | "Ayn Odin 2 Mini Pro" | "Ayn Odin 2 Portal Pro" | "Ayn Thor Base" | "Retroid Pocket 4 Pro" | "RedMagic 11 Pro (24GB)" | string | null;
+  audioDriver: "1280x720 (16:9)" | "800x600 (4:3)" | "1600x720 (20:9)" | "1280x960 (4:3)" | "1600x900 (16:9)" | "640x480 (4:3)" | "1920x1080 (16:9)" | "1590x720 (20:9)" | string | null;
+  graphicsDriver: "Pulse" | string | null;
+  driverVersion: "Turnip (Adreno)" | "Wrapper" | "System" | "Vortek (Universal)" | string | null;
+  dxWrapper: "[StevenMXZ] Turnip Gen8 V25" | "System" | "N/A" | "Turnip_v26.1.0_R4" | "turnip_v26.1.0_b12" | "[Mr. Purple Turnip] turnip_mrpurple_T26-toasted.adpkg" | "[StevenMXZ] Turnip v26.2.0-R8" | "Turnip_v26.0.0_R8_b4" | "turnip_v26.0.0_R8_b12" | "Turnip_v26.1.0_b8" | "8eGen5-842.8" | "turnip_v26.1.0_b8" | "turnip_v26.1.0_R4" | "[GameHub Adreno 8xx] 842.8" | "[KIMCHI Turnip] v26.0.0 - Revision 8 + super beta 8xx support" | "Turnip_v26.2.0_b4" | "Turnip_v26.0.0_R8" | "Turnip_v26.1.0_b9" | "a8xx-gen8-V21" | "Turnip_v25.0.0_R1" | string | null;
+  dxvkVkd3DVersion: "DXVK" | "DXVK+VKD3D" | "VKD3D" | string | null;
+  steamType: "2.7.1" | "1.12.0-sarek-dasync-dv8k-0" | "dxvk-2.3.1" | "dxvk-2.6.1-async" | "dxvk-2.7.1-1-async" | "2.6.1-gplasync" | "dxvk-v1.11.1-mali-fix" | "1.12.0-sarek-0" | "2.4.1-gplasync" | "dxvk-3.0-1-async" | "dxvk-v2.7.1-async" | "dxvk-2.3.1-async" | "dxvk-v2.6.1-async" | "dxvk-v2.7.1-1-async" | "vkd3d-proton-3.0.1" | "async-1.10.3" | "dxvk-2.6-1-async" | "dxvk-1.10.3" | "dxvk-2.4.1-async" | string | null;
+  maxDeviceMemory: "N/A" | "Client/Launcher" | string | null;
+  adrenoToolsTurnip: "0 (Default)" | "1024 MB" | string | null;
+  startupSelection: string | boolean | null;
+  _32BitEmulator: "Essential (Only essential services)" | "Aggressive (Stop all services)" | "N/A" | string | null;
+  _64BitEmulator: "FEXCore" | "N/A" | string | null;
+  box64FexCoreVersion: "FEXCore" | "N/A" | "Box64" | string | null;
+  box64FexCorePreset: "2603" | "2608-0" | "Fex-20260103" | "Fex_20260813" | "Fex-20260813" | "2512" | "2608-unix-0" | "Fex-20260509" | "Fex_20260913" | "0.3.6" | "2604-0" | "Fex-20250910" | string | null;
+  steamInput: "Performance" | "Extreme TSO" | "Extreme" | "Intermediate" | "Game Preset" | string | null;
+  xinputApi: string | boolean | null;
+  directInputApi: string | boolean | null;
+  directInputMapper: string | boolean | null;
+  additionalInfo: "Standard" | "No" | "N/A" | string | null;
+  dateAdded: string | null;
+  uploadedBy: string | Date | null;
+};
+
+/** A record in the "Awesome Table Data" table, as it is read back. */
+export type AwesomeTableDataRecordType = {
+  id: string;
+  gameName?: "GameNative" | "WinNative" | "GameHub" | "GameHub Lite" | "BannerHub" | "DroidDeck" | string;
+  /** Primary field. "Status" */
+  status?: string;
+  appVersion?: "Perfect" | "Unplayable" | "Playable" | "In Game" | string;
+  protonWineVersion?: "v1.2.0" | "v0.6.2-beta" | "v6.2.1" | "v5.1.7" | "v3.8.1" | "v6.1.2" | "v1.1.1" | "v6.3.0" | "v0.7.1-beta" | "v6.0.9" | "v1.1.0" | "v5.1.4" | "v0.9.0" | "v0.4.0" | string;
+  device?: "proton-11.0.-1-arm64ec-1" | "Proton 10.0-4 arm64ec-1" | "proton11.0-arm64x" | "Proton 10.0.99-arm64ec-ntsync-1" | "proton10.0-arm64x-2" | "proton-9.0-x86_64" | "proton9.0-arm64x-3" | "proton-10.0-arm64ec" | "Proton 11.0-b5-arm64-steam-unixlib-1" | "Proton10.0-arm64x-2" | "proton-9.0-arm64ec" | "Proton11.0-arm64x" | "Proton11.0-b5-arm64ec-steam-unixlib-1" | "Proton Experimental ARM64 (Compatible)" | string;
+  resolution?: "CategoryFilter" | "RedMagic 11 Pro" | "Ayaneo Pocket Air Mini (3GB)" | "Ayn Odin 2 Mini Pro" | "Ayn Odin 2 Portal Pro" | "Ayn Thor Base" | "Retroid Pocket 4 Pro" | "RedMagic 11 Pro (24GB)" | string;
+  audioDriver?: "1280x720 (16:9)" | "800x600 (4:3)" | "1600x720 (20:9)" | "1280x960 (4:3)" | "1600x900 (16:9)" | "640x480 (4:3)" | "1920x1080 (16:9)" | "1590x720 (20:9)" | string;
+  graphicsDriver?: "Pulse" | string;
+  driverVersion?: "Turnip (Adreno)" | "Wrapper" | "System" | "Vortek (Universal)" | string;
+  dxWrapper?: "[StevenMXZ] Turnip Gen8 V25" | "System" | "N/A" | "Turnip_v26.1.0_R4" | "turnip_v26.1.0_b12" | "[Mr. Purple Turnip] turnip_mrpurple_T26-toasted.adpkg" | "[StevenMXZ] Turnip v26.2.0-R8" | "Turnip_v26.0.0_R8_b4" | "turnip_v26.0.0_R8_b12" | "Turnip_v26.1.0_b8" | "8eGen5-842.8" | "turnip_v26.1.0_b8" | "turnip_v26.1.0_R4" | "[GameHub Adreno 8xx] 842.8" | "[KIMCHI Turnip] v26.0.0 - Revision 8 + super beta 8xx support" | "Turnip_v26.2.0_b4" | "Turnip_v26.0.0_R8" | "Turnip_v26.1.0_b9" | "a8xx-gen8-V21" | "Turnip_v25.0.0_R1" | string;
+  dxvkVkd3DVersion?: "DXVK" | "DXVK+VKD3D" | "VKD3D" | string;
+  steamType?: "2.7.1" | "1.12.0-sarek-dasync-dv8k-0" | "dxvk-2.3.1" | "dxvk-2.6.1-async" | "dxvk-2.7.1-1-async" | "2.6.1-gplasync" | "dxvk-v1.11.1-mali-fix" | "1.12.0-sarek-0" | "2.4.1-gplasync" | "dxvk-3.0-1-async" | "dxvk-v2.7.1-async" | "dxvk-2.3.1-async" | "dxvk-v2.6.1-async" | "dxvk-v2.7.1-1-async" | "vkd3d-proton-3.0.1" | "async-1.10.3" | "dxvk-2.6-1-async" | "dxvk-1.10.3" | "dxvk-2.4.1-async" | string;
+  maxDeviceMemory?: "N/A" | "Client/Launcher" | string;
+  adrenoToolsTurnip?: "0 (Default)" | "1024 MB" | string;
+  startupSelection?: boolean;
+  _32BitEmulator?: "Essential (Only essential services)" | "Aggressive (Stop all services)" | "N/A" | string;
+  _64BitEmulator?: "FEXCore" | "N/A" | string;
+  box64FexCoreVersion?: "FEXCore" | "N/A" | "Box64" | string;
+  box64FexCorePreset?: "2603" | "2608-0" | "Fex-20260103" | "Fex_20260813" | "Fex-20260813" | "2512" | "2608-unix-0" | "Fex-20260509" | "Fex_20260913" | "0.3.6" | "2604-0" | "Fex-20250910" | string;
+  steamInput?: "Performance" | "Extreme TSO" | "Extreme" | "Intermediate" | "Game Preset" | string;
+  xinputApi?: boolean;
+  directInputApi?: boolean;
+  directInputMapper?: boolean;
+  additionalInfo?: "Standard" | "No" | "N/A" | string;
+  dateAdded?: string;
+  /** "Column 26". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  column26?: string;
+  uploadedBy?: "GWB Handhelds" | string;
+};
+
+/** What you may write when creating or updating a record in the "Awesome Table Data" table. */
+export type AwesomeTableDataRecordInput = {
+  gameName: "GameNative" | "WinNative" | "GameHub" | "GameHub Lite" | "BannerHub" | "DroidDeck" | string | null;
+  status: string | null;
+  appVersion: "Perfect" | "Unplayable" | "Playable" | "In Game" | string | null;
+  protonWineVersion: "v1.2.0" | "v0.6.2-beta" | "v6.2.1" | "v5.1.7" | "v3.8.1" | "v6.1.2" | "v1.1.1" | "v6.3.0" | "v0.7.1-beta" | "v6.0.9" | "v1.1.0" | "v5.1.4" | "v0.9.0" | "v0.4.0" | string | null;
+  device: "proton-11.0.-1-arm64ec-1" | "Proton 10.0-4 arm64ec-1" | "proton11.0-arm64x" | "Proton 10.0.99-arm64ec-ntsync-1" | "proton10.0-arm64x-2" | "proton-9.0-x86_64" | "proton9.0-arm64x-3" | "proton-10.0-arm64ec" | "Proton 11.0-b5-arm64-steam-unixlib-1" | "Proton10.0-arm64x-2" | "proton-9.0-arm64ec" | "Proton11.0-arm64x" | "Proton11.0-b5-arm64ec-steam-unixlib-1" | "Proton Experimental ARM64 (Compatible)" | string | null;
+  resolution: "CategoryFilter" | "RedMagic 11 Pro" | "Ayaneo Pocket Air Mini (3GB)" | "Ayn Odin 2 Mini Pro" | "Ayn Odin 2 Portal Pro" | "Ayn Thor Base" | "Retroid Pocket 4 Pro" | "RedMagic 11 Pro (24GB)" | string | null;
+  audioDriver: "1280x720 (16:9)" | "800x600 (4:3)" | "1600x720 (20:9)" | "1280x960 (4:3)" | "1600x900 (16:9)" | "640x480 (4:3)" | "1920x1080 (16:9)" | "1590x720 (20:9)" | string | null;
+  graphicsDriver: "Pulse" | string | null;
+  driverVersion: "Turnip (Adreno)" | "Wrapper" | "System" | "Vortek (Universal)" | string | null;
+  dxWrapper: "[StevenMXZ] Turnip Gen8 V25" | "System" | "N/A" | "Turnip_v26.1.0_R4" | "turnip_v26.1.0_b12" | "[Mr. Purple Turnip] turnip_mrpurple_T26-toasted.adpkg" | "[StevenMXZ] Turnip v26.2.0-R8" | "Turnip_v26.0.0_R8_b4" | "turnip_v26.0.0_R8_b12" | "Turnip_v26.1.0_b8" | "8eGen5-842.8" | "turnip_v26.1.0_b8" | "turnip_v26.1.0_R4" | "[GameHub Adreno 8xx] 842.8" | "[KIMCHI Turnip] v26.0.0 - Revision 8 + super beta 8xx support" | "Turnip_v26.2.0_b4" | "Turnip_v26.0.0_R8" | "Turnip_v26.1.0_b9" | "a8xx-gen8-V21" | "Turnip_v25.0.0_R1" | string | null;
+  dxvkVkd3DVersion: "DXVK" | "DXVK+VKD3D" | "VKD3D" | string | null;
+  steamType: "2.7.1" | "1.12.0-sarek-dasync-dv8k-0" | "dxvk-2.3.1" | "dxvk-2.6.1-async" | "dxvk-2.7.1-1-async" | "2.6.1-gplasync" | "dxvk-v1.11.1-mali-fix" | "1.12.0-sarek-0" | "2.4.1-gplasync" | "dxvk-3.0-1-async" | "dxvk-v2.7.1-async" | "dxvk-2.3.1-async" | "dxvk-v2.6.1-async" | "dxvk-v2.7.1-1-async" | "vkd3d-proton-3.0.1" | "async-1.10.3" | "dxvk-2.6-1-async" | "dxvk-1.10.3" | "dxvk-2.4.1-async" | string | null;
+  maxDeviceMemory: "N/A" | "Client/Launcher" | string | null;
+  adrenoToolsTurnip: "0 (Default)" | "1024 MB" | string | null;
+  startupSelection: string | boolean | null;
+  _32BitEmulator: "Essential (Only essential services)" | "Aggressive (Stop all services)" | "N/A" | string | null;
+  _64BitEmulator: "FEXCore" | "N/A" | string | null;
+  box64FexCoreVersion: "FEXCore" | "N/A" | "Box64" | string | null;
+  box64FexCorePreset: "2603" | "2608-0" | "Fex-20260103" | "Fex_20260813" | "Fex-20260813" | "2512" | "2608-unix-0" | "Fex-20260509" | "Fex_20260913" | "0.3.6" | "2604-0" | "Fex-20250910" | string | null;
+  steamInput: "Performance" | "Extreme TSO" | "Extreme" | "Intermediate" | "Game Preset" | string | null;
+  xinputApi: string | boolean | null;
+  directInputApi: string | boolean | null;
+  directInputMapper: string | boolean | null;
+  additionalInfo: "Standard" | "No" | "N/A" | string | null;
+  dateAdded: string | null;
+  column26: string | Date | null;
+  uploadedBy: "GWB Handhelds" | string | null;
+};
+
+/** A record in the "Ports On Android" table, as it is read back. */
+export type PortsOnAndroidRecordType = {
+  id: string;
+  /** Primary field. "Game Name" */
+  gameName?: string;
+  portName?: string;
+  status?: string;
+  device?: string;
+  targetFps?: string;
+  controllerSupport?: string;
+  sourceLink?: string;
+  additionalInfo?: string;
+  /** "Date Added". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  dateAdded?: string;
+  uploadedBy?: string;
+};
+
+/** What you may write when creating or updating a record in the "Ports On Android" table. */
+export type PortsOnAndroidRecordInput = {
+  gameName: string | null;
+  portName: string | null;
+  status: string | null;
+  device: string | null;
+  targetFps: string | null;
+  controllerSupport: string | null;
+  sourceLink: string | null;
+  additionalInfo: string | null;
+  dateAdded: string | Date | null;
+  uploadedBy: string | null;
+};
+
+/** A record in the "Home" table, as it is read back. */
+export type HomeRecordType = {
+  id: string;
+  /** Primary field. "Game Name" */
+  gameName?: string;
+  source?: string;
+  /** "Date Added". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  dateAdded?: string;
+  /** "Row Number". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  rowNumber?: number;
+  status?: string;
+};
+
+/** What you may write when creating or updating a record in the "Home" table. */
+export type HomeRecordInput = {
+  gameName: string | null;
+  source: string | null;
+  dateAdded: string | Date | null;
+  rowNumber: string | number | null;
+  status: string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -145,6 +326,10 @@ export const zite = {
   profiles: createTableClient<ProfilesRecordType, ProfilesRecordInput>('Profiles'), // "Profiles"
   reportImages: createTableClient<ReportImagesRecordType, ReportImagesRecordInput>('ReportImages'), // "Report Images"
   customIcons: createTableClient<CustomIconsRecordType, CustomIconsRecordInput>('CustomIcons'), // "Custom Icons"
+  pcGamesOnAndroid: createTableClient<PcGamesOnAndroidRecordType, PcGamesOnAndroidRecordInput>('PcGamesOnAndroid'), // "PC Games On Android"
+  awesomeTableData: createTableClient<AwesomeTableDataRecordType, AwesomeTableDataRecordInput>('AwesomeTableData'), // "Awesome Table Data"
+  portsOnAndroid: createTableClient<PortsOnAndroidRecordType, PortsOnAndroidRecordInput>('PortsOnAndroid'), // "Ports On Android"
+  home: createTableClient<HomeRecordType, HomeRecordInput>('Home'), // "Home"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

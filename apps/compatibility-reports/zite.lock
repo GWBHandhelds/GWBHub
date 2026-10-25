@@ -6,12 +6,16 @@
         "spreadsheet": "1uEA7WrOCQ7usDQNjf9rhvCx87IWeD6KE9kKVHQ9KGHw",
         "tables": {
           "AwesomeTableData": "123456789",
+          "PcGamesOnAndroid": "891834841",
           "PortsOnAndroid": "987654321",
           "Home": "1340968282"
         },
         "fields": {
           "AwesomeTableData": {
             "uploadedBy": "23167951-943c-4d44-a342-1dde68634fd7"
+          },
+          "PcGamesOnAndroid": {
+            "uploadedBy": "f7c9df24-40ad-4f20-bc58-d1207069ac98"
           },
           "PortsOnAndroid": {
             "gameName": "6cc949ac-ee0a-401f-a105-9c4237e2adc5",
