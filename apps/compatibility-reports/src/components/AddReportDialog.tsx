@@ -13,6 +13,12 @@ import GameImagePicker from './GameImagePicker';
 
 const AUTO = ['date added', 'uploaded by'];
 
+const DROPDOWN_FIELDS = [
+  'Emulator/App',
+  'Device',
+  'Status',
+];
+
 type Props = {
   tab: string;
   headers: string[];
@@ -22,7 +28,7 @@ type Props = {
 };
 
 function Field({ h, value, onChange, options, suggestions }: { h: string; value: string; onChange: (v: string) => void; options?: string[]; suggestions?: string[] }) {
-  if (options?.length)
+  if (options?.length && DROPDOWN_FIELDS.includes(h))
     return (
       <Select value={value || undefined} onValueChange={onChange}>
         <SelectTrigger><SelectValue placeholder={`Select ${h.toLowerCase()}`} /></SelectTrigger>
