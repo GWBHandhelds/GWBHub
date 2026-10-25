@@ -4,7 +4,7 @@ import { sheetsFetch } from '../lib/sheets';
 
 export default createEndpoint({
   description: 'Lists the tabs in the compatibility spreadsheet',
-  authenticated: true,
+  authenticated: false,
   inputSchema: z.object({}),
   outputSchema: z.object({ tabs: z.array(z.string()) }),
   execute: async () => {

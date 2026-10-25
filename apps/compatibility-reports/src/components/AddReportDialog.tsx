@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@project/components/ui/dialog';
 import { tabLabel, isFieldVisible } from '../lib/labels';
 import GameImagePicker from './GameImagePicker';
+import { useAuth, loginWithRedirect } from 'zitejs/auth';
 
 const AUTO = ['date added', 'uploaded by'];
 
@@ -65,6 +66,9 @@ export default function AddReportDialog({ tab, headers, options, suggestions, on
       setSaving(false);
     }
   };
+
+  const { user } = useAuth();
+  if (!user) return <Button onClick={() => loginWithRedirect()}><Plus className="mr-1 h-4 w-4" />Sign in to add a report</Button>;
 
   return (
     <>

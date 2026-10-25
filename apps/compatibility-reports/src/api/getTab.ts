@@ -6,7 +6,7 @@ const FILTER_RE = /Filter$/;
 
 export default createEndpoint({
   description: 'Reads the headers, rows and dropdown options of one spreadsheet tab',
-  authenticated: true,
+  authenticated: false,
   inputSchema: z.object({ tab: z.string() }),
   outputSchema: z.object({
     headers: z.array(z.string()),

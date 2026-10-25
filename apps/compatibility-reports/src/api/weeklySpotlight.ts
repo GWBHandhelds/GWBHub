@@ -5,7 +5,7 @@ import { reportTabs, readTab } from '../lib/profile';
 
 export default createEndpoint({
   description: 'Lists the top 5 contributors of the past 7 days',
-  authenticated: true,
+  authenticated: false,
   inputSchema: z.object({}),
   outputSchema: z.object({
     contributors: z.array(z.object({ name: z.string(), image: z.string().nullable(), count: z.number() })),

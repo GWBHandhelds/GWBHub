@@ -33,12 +33,8 @@ const GAMEHUB_FIELDS = ['emulator/app', 'game name', 'status', 'app version', 'p
 
 export function isFieldVisible(header: string, get: (h: string) => string | undefined) {
   const app = (get('Emulator/App') ?? '').trim().toLowerCase();
-  if (app !== 'droiddeck') return true;
-  return DROIDDECK_FIELDS.includes(header.trim().toLowerCase());
-}
-
-export function isFieldVisible(header: string, get: (h: string) => string | undefined) {
-  const app = (get('Emulator/App') ?? '').trim().toLowerCase();
-  if (app !== 'gamehub') return true;
-  return GAMEHUB_FIELDS.includes(header.trim().toLowerCase());
+  const h = header.trim().toLowerCase();
+  if (app === 'droiddeck') return DROIDDECK_FIELDS.includes(h);
+  if (app === 'gamehub') return GAMEHUB_FIELDS.includes(h);
+  return true;
 }

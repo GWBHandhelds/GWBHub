@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { Gamepad2, LogOut, Settings, Info } from 'lucide-react';
+import { Gamepad2, LogOut, LogIn, Settings, Info } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@project/components/ui/sheet';
-import { useAuth, logout } from 'zitejs/auth';
+import { useAuth, logout, loginWithRedirect } from 'zitejs/auth';
 import { Button } from '@project/components/ui/button';
 import { cn } from '@project/components/lib/utils';
 import { slug } from '../lib/slug';
@@ -71,9 +71,11 @@ export default function Layout({
                 </NavLink>)}
           </nav>
           <span className="hidden text-sm text-muted-foreground md:inline">{user?.email}</span>
-          <Button variant="ghost" size="icon" onClick={() => logout()} aria-label="Sign out">
+          {user ? <Button variant="ghost" size="icon" onClick={() => logout()} aria-label="Sign out">
             <LogOut className="h-4 w-4" />
-          </Button>
+          </Button> : <Button size="sm" onClick={() => loginWithRedirect()}>
+            <LogIn className="mr-1 h-4 w-4" />Sign in
+          </Button>}
         </div>
       </header>
       <main className="mx-auto max-w-7xl px-4 py-8">
