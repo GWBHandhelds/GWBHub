@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Plus, Loader2 } from 'lucide-react';
@@ -26,14 +25,14 @@ function Field({ h, value, onChange, options, suggestions }: { h: string; value:
   if (options?.length)
     return (
       <Select value={value || undefined} onValueChange={onChange}>
-        <SelectTrigger><SelectValue placeholder={`Select ${h.toLowerCase()}`} /></SelectTrigger>
+        <SelectTrigger><SelectValue placeholder={Select ${h.toLowerCase()}} /></SelectTrigger>
         <SelectContent>
           {options.filter(Boolean).map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}
         </SelectContent>
       </Select>
     );
   if (/info|notes/i.test(h)) return <Textarea value={value} onChange={(e) => onChange(e.target.value)} />;
-  const listId = suggestions?.length ? `dl-${h.replace(/\W+/g, '-')}` : undefined;
+  const listId = suggestions?.length ? dl-${h.replace(/\W+/g, '-')} : undefined;
   return (
     <>
       <Input value={value} list={listId} onChange={(e) => onChange(e.target.value)} />
@@ -86,7 +85,7 @@ export default function AddReportDialog({ tab, headers, options, suggestions, on
           ))}
         </div>
         <p className="text-xs text-muted-foreground">
-          {required && !valid && `${required} is required. `}Date added and your name are filled in automatically.
+          {required && !valid && ${required} is required. }Date added and your name are filled in automatically.
         </p>
         <DialogFooter>
           <Button onClick={submit} disabled={!valid || saving}>
