@@ -38,7 +38,7 @@ function Field({ h, value, onChange, options, suggestions }: { h: string; value:
       </Select>
     );
   if (/info|notes/i.test(h)) return <Textarea value={value} onChange={(e) => onChange(e.target.value)} />;
-  const listId = suggestions?.length ? `dl-${h.replace(/\W+/g, '-')}` : undefined;
+ const listId = undefined;
   return (
     <>
       <Input value={value} list={listId} onChange={(e) => onChange(e.target.value)} />
