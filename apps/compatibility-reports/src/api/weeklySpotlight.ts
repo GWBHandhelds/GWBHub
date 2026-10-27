@@ -16,11 +16,31 @@ export default createEndpoint({
     const counts = new Map<string, { name: string; count: number }>();
     await Promise.all(tabs.map(async (t: { title: string }) => {
       const { headers, values } = await readTab(t.title).catch(() => ({ headers: [] as string[], values: [] as string[][] }));
-      const lower = headers.map((h) => h.toLowerCase());
-const by = lower.indexOf('uploaded by');
-const date = lower.indexOf('date added');
-      if (by < 0 || date < 0) return;
-      values.slice(1).forEach((r) => {
+      
+let by = -1;
+let date = -1;
+let headerRowIndex = -1;
+
+for (let i = 0; i < Math.min(5, values.length); i++) {
+  const rowLower = values[i].map((cell) =>
+    String(cell ?? '').toLowerCase().trim()
+  );
+
+  const byIdx = rowLower.indexOf('uploaded by');
+  const dateIdx = rowLower.indexOf('date added');
+
+  if (byIdx >= 0 && dateIdx >= 0) {
+    by = byIdx;
+    date = dateIdx;
+    headerRowIndex = i;
+    break;
+  }
+}
+
+if (by < 0 || date < 0) return;
+
+values.slice(headerRowIndex + 1).forEach((r) => {
+
         const name = String(r[by] ?? '').trim();
         const ts = Date.parse(String(r[date] ?? ''));
         if (!name || isNaN(ts) || ts < since || ts > Date.now() + 86400000) return;
