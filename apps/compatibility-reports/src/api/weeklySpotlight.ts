@@ -16,9 +16,9 @@ export default createEndpoint({
     const counts = new Map<string, { name: string; count: number }>();
     await Promise.all(tabs.map(async (t: { title: string }) => {
       const { headers, values } = await readTab(t.title).catch(() => ({ headers: [] as string[], values: [] as string[][] }));
-      const lower = headers.map((h) => h.toLowerCase());
-      const by = lower.indexOf('uploaded by');
-      const date = lower.indexOf('date added');
+      const lower = headers.map((h) => String(h ?? '').trim().toLowerCase());
+const by = lower.indexOf('uploaded by');
+const date = lower.indexOf('date added');
       if (by < 0 || date < 0) return;
       values.slice(1).forEach((r) => {
         const name = String(r[by] ?? '').trim();
