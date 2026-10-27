@@ -21,10 +21,10 @@ export default createEndpoint({
       if (k === 'uploaded by') return name;
       return input.values[h] ?? '';
     });
-    const res = await sheetsFetch(`/values/${range(input.tab, 'A1')}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`, {
-      method: 'POST',
-      body: JSON.stringify({ values: [row] }),
-    });
+    const res = await sheetsFetch(`/values/${range(input.tab, 'A:A')}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`, {
+  method: 'POST',
+  body: JSON.stringify({ values: [row] }),
+});
     const m = /!A?(\d+)/.exec(res.updates?.updatedRange ?? '');
     const gameIdx = headers.findIndex((h) => h.toLowerCase() === 'game name');
     if (gameIdx >= 0) {
