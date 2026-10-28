@@ -49,7 +49,13 @@ export default createEndpoint({
         const h = headers[i];
         const cond = cell?.dataValidation?.condition;
         if (!h || !cond || options[h] || rangeLookups.some(([x]) => x === h)) return;
-        if (cond.type === 'ONE_OF_LIST') options[h] = (cond.values ?? []).map((v: any) => String(v.userEnteredValue));
+       if (cond.type === 'ONE_OF_LIST') {
+  options[h] = [...new Set(
+    (cond.values ?? [])
+      .map((v: any) => String(v.userEnteredValue ?? '').trim())
+      .filter(Boolean)
+  )];
+}
         if (cond.type === 'ONE_OF_RANGE') rangeLookups.push([h, String(cond.values?.[0]?.userEnteredValue ?? '').replace(/^=/, '')]);
       });
     }
