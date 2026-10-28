@@ -15,12 +15,14 @@ export async function ownerNames(user: U) {
   return { username, display: username || full || user.email, all: [username, full, user.email].filter(Boolean).map((s) => s.toLowerCase()) };
 }
 
+
 export async function reportTabs() {
   const data = await sheetsFetch('?fields=sheets.properties(title,sheetId)');
   return (data.sheets ?? [])
     .map((s: any) => ({ title: s.properties.title as string, sheetId: s.properties.sheetId as number }))
-    .filter((s: { title: string }) => s.title !== HOME_TAB && s.title !== 'PC Games On Android');
+    .filter((s: { title: string }) => s.title !== HOME_TAB);
 }
+
 
 export async function readTab(tab: string) {
   const res = await sheetsFetch(`/values/${range(tab, 'A1:AZ')}`);
