@@ -50,7 +50,7 @@ export default createEndpoint({
         const cond = cell?.dataValidation?.condition;
         if (!h || !cond || options[h] || rangeLookups.some(([x]) => x === h)) return;
        if (cond.type === 'ONE_OF_LIST') {
-  options[h] = [...new Set(
+  options[h] = [...new Set<string>(
     (cond.values ?? [])
       .map((v: any) => String(v.userEnteredValue ?? '').trim())
       .filter(Boolean)
