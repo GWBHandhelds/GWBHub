@@ -2253,6 +2253,248 @@
           }
         }
       ]
+    },
+    {
+      "id": "twtK9JC1Bpf",
+      "sdkName": "_3DsOnAndroid",
+      "name": "3DS On Android",
+      "primaryFieldId": "fkezHjuHeuJ",
+      "fields": [
+        {
+          "id": "fkezHjuHeuJ",
+          "sdkName": "emulatorApp",
+          "definition": {
+            "name": "Emulator/App",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fu3Ges4eHEm",
+          "sdkName": "gameName",
+          "definition": {
+            "name": "Game Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fsens3KRJEY",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4gTzuochbR",
+          "sdkName": "device",
+          "definition": {
+            "name": "Device",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fc63bKqyiSU",
+          "sdkName": "averageFps",
+          "definition": {
+            "name": "Average FPS",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fiRMQc1S7Pd",
+          "sdkName": "limitSpeed",
+          "definition": {
+            "name": "Limit Speed",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f53qTBEjc93",
+          "sdkName": "limitSpeedPercent",
+          "definition": {
+            "name": "Limit Speed Percent",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f62wPpyQcEY",
+          "sdkName": "turboSpeedLimit",
+          "definition": {
+            "name": "Turbo Speed Limit",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbcnnUVrmyQ",
+          "sdkName": "new3DsMode",
+          "definition": {
+            "name": "New 3DS Mode",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "faQgrM7FSYx",
+          "sdkName": "asyncFilesystemOperations",
+          "definition": {
+            "name": "Async. Filesystem Operations",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fdjnVubNi93",
+          "sdkName": "graphicsApi",
+          "definition": {
+            "name": "Graphics API",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f7Q5fPC1jhN",
+          "sdkName": "enableSpirVShaderGeneration",
+          "definition": {
+            "name": "Enable SPIR-V shader generation",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "febV5fjV9vj",
+          "sdkName": "disableSpirVOptimizer",
+          "definition": {
+            "name": "Disable SPIR-V Optimizer",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "feghB4McY2x",
+          "sdkName": "enableAsyncShaderCompilation",
+          "definition": {
+            "name": "Enable Async. Shader Compilation",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f5maXRTGqN4",
+          "sdkName": "internalResolution",
+          "definition": {
+            "name": "Internal Resolution",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fqZmuKGagBf",
+          "sdkName": "integerScaling",
+          "definition": {
+            "name": "Integer Scaling",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fayXnpPaea1",
+          "sdkName": "linearFiltering",
+          "definition": {
+            "name": "Linear Filtering",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fqVvgQXwg42",
+          "sdkName": "accurateMultiplication",
+          "definition": {
+            "name": "Accurate Multiplication",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f7QqXtwVhLk",
+          "sdkName": "discShaderCache",
+          "definition": {
+            "name": "Disc shader Cache",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f9mHp1REaQn",
+          "sdkName": "delayGameRenderThread",
+          "definition": {
+            "name": "Delay Game Render Thread",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f8Dc7ox32ix",
+          "sdkName": "renderStereoscopic3D",
+          "definition": {
+            "name": "Render Stereoscopic 3D",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fn3bYpQoBPW",
+          "sdkName": "depth",
+          "definition": {
+            "name": "Depth",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fcGmtpepqG6",
+          "sdkName": "disableRightEyeRender",
+          "definition": {
+            "name": "Disable Right Eye Render",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffbF7NRQjyK",
+          "sdkName": "asyncCustomTextureLoading",
+          "definition": {
+            "name": "Async Custom Texture Loading",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f7ReG3z5aen",
+          "sdkName": "dateAdded",
+          "definition": {
+            "name": "Date Added",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "foDSZxCVTDK",
+          "sdkName": "uploadedBy",
+          "definition": {
+            "name": "Uploaded By",
+            "type": "single_line_text",
+            "template": {}
+          }
+        }
+      ]
     }
   ]
 }

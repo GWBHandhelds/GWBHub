@@ -14,6 +14,7 @@ import type { default as _SaveProfileEp } from '../src/api/saveProfile';
 import type { default as _SearchGameImagesEp } from '../src/api/searchGameImages';
 import type { default as _SetGameImageEp } from '../src/api/setGameImage';
 import type { default as _SetIconEp } from '../src/api/setIcon';
+import type { default as _UpdateReportEp } from '../src/api/updateReport';
 import type { default as _WeeklySpotlightEp } from '../src/api/weeklySpotlight';
 
 type _AddReportCfg = typeof _AddReportEp;
@@ -76,6 +77,11 @@ export type SetIconInputType = NonNullable<_SetIconCfg['inputSchema']> extends {
 export type SetIconOutputType = Awaited<ReturnType<_SetIconCfg['execute']>>;
 export const setIcon = createCaller<SetIconInputType, SetIconOutputType>('setIcon');
 
+type _UpdateReportCfg = typeof _UpdateReportEp;
+export type UpdateReportInputType = NonNullable<_UpdateReportCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_UpdateReportCfg['execute']>[0]['input'];
+export type UpdateReportOutputType = Awaited<ReturnType<_UpdateReportCfg['execute']>>;
+export const updateReport = createCaller<UpdateReportInputType, UpdateReportOutputType>('updateReport');
+
 type _WeeklySpotlightCfg = typeof _WeeklySpotlightEp;
 export type WeeklySpotlightInputType = NonNullable<_WeeklySpotlightCfg['inputSchema']> extends { _input: infer I } ? I : Parameters<_WeeklySpotlightCfg['execute']>[0]['input'];
 export type WeeklySpotlightOutputType = Awaited<ReturnType<_WeeklySpotlightCfg['execute']>>;
@@ -95,5 +101,6 @@ export const api = {
   searchGameImages,
   setGameImage,
   setIcon,
+  updateReport,
   weeklySpotlight,
 };

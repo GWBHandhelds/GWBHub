@@ -12,8 +12,7 @@
 //     operators: contains, not, in, notIn, lt, lte, gt, gte
 //       `not: null` means "is set". An empty `in: []` matches nothing; an
 //       empty `notIn: []` applies no filter.
-//     sort is currently IGNORED here — it is stripped before the request.
-//       (it does work on zite.auth.findAllUsers). Order in SQL instead.
+//     sort: [{ field: "fieldName", direction: "asc" | "desc" }]
 //     limit defaults to 500, max 2000; offset is a row count (a number)
 //     a filter value of `undefined` is REJECTED (it would query unfiltered
 //       and match an arbitrary record). Check the value first.
@@ -313,6 +312,68 @@ export type HomeRecordInput = {
   status: string | null;
 };
 
+/** A record in the "3DS On Android" table, as it is read back. */
+export type _3DsOnAndroidRecordType = {
+  id: string;
+  /** Primary field. "Emulator/App" */
+  emulatorApp?: string;
+  gameName?: string;
+  status?: string;
+  device?: string;
+  averageFps?: string;
+  limitSpeed?: string;
+  limitSpeedPercent?: string;
+  turboSpeedLimit?: string;
+  new3DsMode?: string;
+  asyncFilesystemOperations?: string;
+  graphicsApi?: string;
+  enableSpirVShaderGeneration?: string;
+  disableSpirVOptimizer?: string;
+  enableAsyncShaderCompilation?: string;
+  internalResolution?: string;
+  integerScaling?: string;
+  linearFiltering?: string;
+  accurateMultiplication?: string;
+  discShaderCache?: string;
+  delayGameRenderThread?: string;
+  renderStereoscopic3D?: string;
+  depth?: string;
+  disableRightEyeRender?: string;
+  asyncCustomTextureLoading?: string;
+  dateAdded?: string;
+  uploadedBy?: string;
+};
+
+/** What you may write when creating or updating a record in the "3DS On Android" table. */
+export type _3DsOnAndroidRecordInput = {
+  emulatorApp: string | null;
+  gameName: string | null;
+  status: string | null;
+  device: string | null;
+  averageFps: string | null;
+  limitSpeed: string | null;
+  limitSpeedPercent: string | null;
+  turboSpeedLimit: string | null;
+  new3DsMode: string | null;
+  asyncFilesystemOperations: string | null;
+  graphicsApi: string | null;
+  enableSpirVShaderGeneration: string | null;
+  disableSpirVOptimizer: string | null;
+  enableAsyncShaderCompilation: string | null;
+  internalResolution: string | null;
+  integerScaling: string | null;
+  linearFiltering: string | null;
+  accurateMultiplication: string | null;
+  discShaderCache: string | null;
+  delayGameRenderThread: string | null;
+  renderStereoscopic3D: string | null;
+  depth: string | null;
+  disableRightEyeRender: string | null;
+  asyncCustomTextureLoading: string | null;
+  dateAdded: string | null;
+  uploadedBy: string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -330,6 +391,7 @@ export const zite = {
   awesomeTableData: createTableClient<AwesomeTableDataRecordType, AwesomeTableDataRecordInput>('AwesomeTableData'), // "Awesome Table Data"
   portsOnAndroid: createTableClient<PortsOnAndroidRecordType, PortsOnAndroidRecordInput>('PortsOnAndroid'), // "Ports On Android"
   home: createTableClient<HomeRecordType, HomeRecordInput>('Home'), // "Home"
+  _3DsOnAndroid: createTableClient<_3DsOnAndroidRecordType, _3DsOnAndroidRecordInput>('_3DsOnAndroid'), // "3DS On Android"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

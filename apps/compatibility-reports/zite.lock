@@ -6,6 +6,7 @@
         "spreadsheet": "1uEA7WrOCQ7usDQNjf9rhvCx87IWeD6KE9kKVHQ9KGHw",
         "tables": {
           "AwesomeTableData": "123456789",
+          "_3DsOnAndroid": "237070978",
           "PcGamesOnAndroid": "891834841",
           "PortsOnAndroid": "987654321",
           "Home": "1340968282"
@@ -13,6 +14,34 @@
         "fields": {
           "AwesomeTableData": {
             "uploadedBy": "23167951-943c-4d44-a342-1dde68634fd7"
+          },
+          "_3DsOnAndroid": {
+            "emulatorApp": "7e1e5c26-37bc-4614-a18c-899331ea4f90",
+            "gameName": "d971a46e-dce1-486f-8d96-b4afb15c361f",
+            "status": "973756ac-043e-42b2-879f-949578c1cf26",
+            "device": "a6fd6d9a-44f5-4830-92b5-299bfdf2e229",
+            "averageFps": "8fa9783e-9407-40a0-a321-f86329bfd5e5",
+            "limitSpeed": "6ff3c0a0-635f-4ef6-9291-e87d29ee9b77",
+            "limitSpeedPercent": "caa54598-fa33-485b-b7d4-99f994a0afba",
+            "turboSpeedLimit": "15b5b07b-d476-4cd8-8276-acf267d3ed16",
+            "new3DsMode": "339fea09-1d8a-4680-a0c4-571811d7b651",
+            "asyncFilesystemOperations": "266b1751-c301-4ca9-977b-4a2153247474",
+            "graphicsApi": "32e8fada-e0f4-4b84-b5ee-a5aa35744558",
+            "enableSpirvShaderGeneration": "b735d119-de79-410d-ab59-701085754bde",
+            "disableSpirvOptimizer": "4ac0eaba-e381-4a5e-9490-6a0176ddfddf",
+            "enableAsyncShaderCompilation": "93511d22-74f2-41f4-a36c-368df57613a7",
+            "internalResolution": "b51fa30d-ca54-419f-aa70-110027f65b4b",
+            "integerScaling": "10e2adc5-8beb-49cd-a31f-f814214b997a",
+            "linearFiltering": "968ac917-3122-4e2e-b019-d5115204ffb4",
+            "accurateMultiplication": "7e2b8f77-b098-4c11-8143-85e8fd002bd0",
+            "discShaderCache": "7c9259f7-1f83-4d5f-85a1-e7b3422b5288",
+            "delayGameRenderThread": "ffa133ff-1c70-42f2-be71-ac576a637821",
+            "renderStereoscopic3D": "dc3c2f0a-09c2-4427-bceb-7f8c20cf48a5",
+            "depth": "843493a7-3879-49de-b53f-fd9b299762fd",
+            "disableRightEyeRender": "cc5f3b75-f0fc-4d19-b390-069c5df2d1c5",
+            "asyncCustomTextureLoading": "4c09375a-1b8b-4d4c-8369-6349e838e9f4",
+            "dateAdded": "d31d132f-efad-461b-85c1-8bed94fafa6f",
+            "uploadedBy": "14b98c15-35e2-4e00-9f34-7074711b4078"
           },
           "PcGamesOnAndroid": {
             "uploadedBy": "f7c9df24-40ad-4f20-bc58-d1207069ac98"
