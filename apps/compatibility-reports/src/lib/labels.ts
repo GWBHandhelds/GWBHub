@@ -25,7 +25,7 @@ export const HIDDEN_TABS = ['Awesome Table Data'];
 
 // When Emulator/App is DroidDeck, only these fields apply (Game Name is always kept).
 const DROIDDECK_FIELDS = ['emulator/app', 'game name', 'status', 'app version', 'proton/wine version', 'device',
-  'resolution', 'steam input', 'additional info', 'date added', 'uploaded by'];
+  'resolution', 'box64/fexcore preset', 'steam input', 'additional info', 'date added', 'uploaded by'];
 
   // When Emulator/App is GameHub, only these fields apply (Game Name is always kept).
 const GAMEHUB_FIELDS = ['emulator/app', 'game name', 'status', 'app version', 'proton/wine version', 'device',
