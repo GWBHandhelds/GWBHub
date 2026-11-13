@@ -16,5 +16,16 @@
     "ZITE_STEAMGRIDDB_API_KEY": {
       "description": "SteamGridDB API key used to search 16:9 game images"
     }
+  },
+  "pwaSettings": {
+    "enabled": true,
+    "appIconUrl": "https://images.fillout.com/orgid-895907/flowpublicid-3zpxkbjn4h/pwa/12763a5d69c8b4b6/source-dbf19294f40924e78885129279e2b2d5",
+    "icons": {
+      "icon192Url": "https://images.fillout.com/orgid-895907/flowpublicid-3zpxkbjn4h/pwa/12763a5d69c8b4b6/icon-192.png",
+      "icon512Url": "https://images.fillout.com/orgid-895907/flowpublicid-3zpxkbjn4h/pwa/12763a5d69c8b4b6/icon-512.png",
+      "appleTouchIconUrl": "https://images.fillout.com/orgid-895907/flowpublicid-3zpxkbjn4h/pwa/12763a5d69c8b4b6/apple-touch-icon.png",
+      "favicon32Url": "https://images.fillout.com/orgid-895907/flowpublicid-3zpxkbjn4h/pwa/12763a5d69c8b4b6/favicon-32.png"
+    },
+    "backgroundColor": "#000000"
   }
 }
