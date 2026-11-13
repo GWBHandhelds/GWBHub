@@ -9,6 +9,7 @@ import ReportTable from './ReportTable';
 import ReportDetail from './ReportDetail';
 import HomeCards from './HomeCards';
 import WeeklySpotlight from './WeeklySpotlight';
+import RecentUpdates from './RecentUpdates';
 import AddReportDialog from './AddReportDialog';
 import { tabLabel, TabIcons } from '../lib/labels';
 const ALL = '__all__';
@@ -51,6 +52,7 @@ export default function TabPage({
   return <div className="space-y-6">
       {readOnly && <>
           <p className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">Play more, tinker less.</p>
+          <RecentUpdates />
           <WeeklySpotlight />
         </>}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
