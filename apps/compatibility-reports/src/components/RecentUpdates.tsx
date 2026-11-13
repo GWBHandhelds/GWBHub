@@ -5,8 +5,9 @@ import { cn } from '@project/components/lib/utils';
 
 // Edit this list to announce new changes — newest first.
 const UPDATES: { date: string; category: string; text: string }[] = [
+  { date: 'Nov 2026', category: 'Tabs', text: 'New tab added: 3DS On Android — browse and submit 3DS compatibility reports.' },
   { date: 'Nov 2026', category: 'Settings', text: 'You can now edit your own reports from My reports in Settings.' },
-  { date: 'Oct 2026', category: 'Tabs', text: 'New sheets added: PC Games On Android and Ports On Android — browse and submit reports for each.' },
+  { date: 'Oct 2026', category: 'Tabs', text: 'New tabs added: PC Games On Android and Ports On Android — browse and submit reports for each.' },
   { date: 'Oct 2026', category: 'Access', text: 'Browse every tab without signing in — sign in only to add or manage reports.' },
   { date: 'Oct 2026', category: 'Reports', text: 'New field sets for DroidDeck, GameHub, GameHub Lite and WinNative reports.' },
   { date: 'Oct 2026', category: 'UI', text: 'Pick a cover image for each game you report, shown on cards and details.' },
