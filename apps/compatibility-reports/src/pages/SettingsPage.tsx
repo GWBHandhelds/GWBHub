@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { Trash2, Pencil, Image as ImageIcon } from 'lucide-react';
+import { Trash2, Pencil, Search, Image as ImageIcon } from 'lucide-react';
+import { Input } from '@project/components/ui/input';
 import EditReportDialog from '../components/EditReportDialog';
 import GameImagePicker from '../components/GameImagePicker';
 import IconManager from '../components/IconManager';
@@ -26,6 +27,8 @@ export default function SettingsPage() {
   const [toDelete, setToDelete] = useState<Report | null>(null);
   const [pick, setPick] = useState<Report | null>(null);
   const [editing, setEditing] = useState<Report | null>(null);
+  const [q, setQ] = useState('');
+  const filtered = (reports ?? []).filter((r) => !q.trim() || r.values.concat(r.tab).some((v) => v.toLowerCase().includes(q.trim().toLowerCase())));
   const { images } = useAppConfig();
 
   const load = () => myReports({}).then((r) => setReports(r.reports)).catch(() => setReports([]));
@@ -54,13 +57,21 @@ export default function SettingsPage() {
       <ProfileCard />
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">My reports {reports && <span className="font-mono text-sm text-primary">{reports.length}</span>}</h2>
+        {reports && reports.length > 0 && (
+          <div className="relative">
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search your reports…" className="pl-9" />
+          </div>
+        )}
         {!reports ? (
           <div className="space-y-2">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-16 rounded-xl" />)}</div>
         ) : reports.length === 0 ? (
           <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">You haven't added any reports yet.</p>
+        ) : filtered.length === 0 ? (
+          <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">No reports match "{q}".</p>
         ) : (
           <ul className="divide-y overflow-hidden rounded-xl border bg-card">
-            {reports.map((r) => (
+            {filtered.map((r) => (
               <li key={r.tab + r.rowNumber} className="flex cursor-pointer items-center gap-3 px-4 py-3 hover:bg-muted/40" onClick={() => setOpen(r)}>
                 <div className="aspect-video w-20 shrink-0 overflow-hidden rounded-md bg-muted">
                   {images[gameKey(r.gameName)] && <img src={images[gameKey(r.gameName)]} alt="" className="h-full w-full object-cover" />}
