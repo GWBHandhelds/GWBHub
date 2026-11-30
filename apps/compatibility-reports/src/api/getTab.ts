@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { createEndpoint } from 'zitejs/backend';
-import { sheetsFetch, range, HOME_TAB } from '../lib/sheets';
+import { sheetsFetch, range, HOME_TAB, fixDate } from '../lib/sheets';
 
 const FILTER_RE = /Filter$/;
 
@@ -37,7 +37,7 @@ export default createEndpoint({
       .slice(hasFilterRow ? 2 : 1)
       .map((r, i) => ({
         rowNumber: i + (hasFilterRow ? 3 : 2),
-        values: headers.map((_, c) => String(r[c] ?? '').trim()),
+        values: headers.map((h, c) => /date/i.test(h) ? fixDate(String(r[c] ?? '')) : String(r[c] ?? '').trim()),
         detail: undefined as { headers: string[]; values: string[] } | undefined,
       }))
       .filter((r) => r.values.some((v) => v));

@@ -14,3 +14,11 @@ export async function sheetsFetch(path: string, init?: RequestInit) {
 }
 
 export const range = (tab: string, r: string) => encodeURIComponent(`'${tab.replace(/'/g, "''")}'!${r}`);
+
+/** Turns a Google Sheets date serial (e.g. "46327") shown in a number-formatted column into M/D/YYYY. */
+export function fixDate(v: string) {
+  const s = String(v ?? '').trim();
+  if (!/^\d{5}(\.\d+)?$/.test(s)) return s;
+  const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(s)) * 86400000);
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()}/${d.getUTCFullYear()}`;
+}
